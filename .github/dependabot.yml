@@ -1,0 +1,73 @@
+# Dependabot: grouped updates, so a week's updates arrive as a few pull
+# requests instead of one per package.
+#
+# For each package below:
+# - minor and patch version updates: one pull request
+# - major version updates: one pull request (they may need code changes)
+# - security updates: one pull request
+version: 2
+
+updates:
+  # The app (Nuxt 4)
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '09:00'
+      timezone: Asia/Tokyo
+    open-pull-requests-limit: 5
+    ignore:
+      # Kept on purpose until the redesign; Bulma goes away in #53.
+      - dependency-name: bulma
+        update-types: [version-update:semver-major, version-update:semver-minor]
+      # Font Awesome 5 icons keep today's Twitter and GitHub glyphs.
+      - dependency-name: '@fortawesome/fontawesome-svg-core'
+        update-types: [version-update:semver-major]
+      - dependency-name: '@fortawesome/free-brands-svg-icons'
+        update-types: [version-update:semver-major]
+      # anime.js 4 and later have a different API.
+      - dependency-name: animejs
+        update-types: [version-update:semver-major]
+    groups:
+      app-minor-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+      app-major:
+        applies-to: version-updates
+        update-types: [major]
+      app-security:
+        applies-to: security-updates
+        patterns: ['*']
+
+  # Visual tests (Playwright). A new Playwright version brings a new browser,
+  # which can change screenshots slightly: check the visual run on that PR.
+  - package-ecosystem: npm
+    directory: /visual
+    schedule:
+      interval: weekly
+      day: monday
+      time: '09:00'
+      timezone: Asia/Tokyo
+    open-pull-requests-limit: 2
+    groups:
+      visual-all:
+        applies-to: version-updates
+        patterns: ['*']
+      visual-security:
+        applies-to: security-updates
+        patterns: ['*']
+
+  # GitHub Actions used by the workflows
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '09:00'
+      timezone: Asia/Tokyo
+    open-pull-requests-limit: 2
+    groups:
+      actions-all:
+        applies-to: version-updates
+        patterns: ['*']
