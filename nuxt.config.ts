@@ -35,6 +35,14 @@ export default defineNuxtConfig({
     }
   },
 
+  runtimeConfig: {
+    public: {
+      // Google Analytics 4 measurement ID. Set by NUXT_PUBLIC_GA_ID at build
+      // time; netlify.toml sets it for production only. Empty = no analytics.
+      gaId: ''
+    }
+  },
+
   // Vue 2 kept a space between elements on separate lines; Vue 3 drops it by
   // default. Keep it, so inline elements (the technique radio labels) are
   // spaced as before.
