@@ -9,8 +9,8 @@ Nuxt 2 site; the Nuxt 4 app is compared against it.
 
 ## What is captured
 
-Two viewports: `desktop` (1280×800) and `mobile` (Pixel 7, with a phone user
-agent so the app's mobile layout is used). For each:
+Two viewports: `desktop` (1280×800) and `mobile` (Pixel 7, a narrow screen, so
+the app's mobile layout from its CSS media queries is used). For each:
 
 | Image | State |
 | --- | --- |
@@ -29,8 +29,8 @@ Images are in `baseline/<desktop|mobile>/`.
 - The app (Nuxt 4) does this itself through `window.__visualFreeze()`
   (`app/plugins/visual-freeze.client.js`). It is only defined when the browser
   is driven by automation (`navigator.webdriver`).
-- For the old Nuxt 2 site (still live until the migration is deployed), the
-  same is done through Vue 2's `$anime` (anime.js 2.x).
+- For the old Nuxt 2 site (live before the migration), the same is done
+  through Vue 2's `$anime` (anime.js 2.x).
 - CSS animations and transitions are disabled, the mouse is moved away, the
   service worker is blocked and analytics requests are dropped.
 
