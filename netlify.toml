@@ -1,0 +1,14 @@
+# Netlify build settings for yum-yum COLOR (Nuxt 4, static site).
+# These override the build settings in the Netlify UI, for production and
+# for deploy previews of pull requests.
+[build]
+  command = "npm run generate"
+  # On Netlify, Nuxt uses its netlify-static preset, which writes to dist/.
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Cache headers (including a fresh /sw.js) come from dist/_headers, which the
+# build writes.
+

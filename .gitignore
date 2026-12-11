@@ -68,7 +68,9 @@ typings/
 # nuxt.js build output
 .nuxt
 
-# Nuxt generate
+# Nuxt generate / Nitro output
+.output
+.data
 dist
 
 # vuepress build output

@@ -1,0 +1,22 @@
+import { computed } from 'vue'
+import { useColorToneStore } from '~/stores/colorTone'
+
+// Colours of one colour scheme technique for the selected hue and tone.
+// `technique` is a store getter: dyad, triad, splitComplementary, analogous or tetrad.
+//
+// cIs[i] / code[i]: CSS class and colour code of the i-th colour (0 = selected hue).
+// colorCodes: the four colours used by the animation and picture previews.
+export function useColorScheme(technique) {
+  const store = useColorToneStore()
+
+  const hues = computed(() => [store.selectColor].concat(store[technique]))
+  const cIs = computed(() => hues.value.map(hue => 'c-is-' + hue))
+  const code = computed(() => hues.value.map(hue => store.colors[hue]))
+  const tIsX = computed(() => 't-is-' + store.tone)
+  const colorCodes = computed(() => {
+    const c = code.value
+    return { bc: c[0], c2: c[1], c3: c[2] ?? c[1], c4: c[3] ?? c[1] }
+  })
+
+  return { cIs, code, tIsX, colorCodes }
+}

@@ -3,11 +3,21 @@
 // Order of the 12 hues on the hue circle, as in store/colorTone.js.
 export const HUES = ['Y', 'YG', 'G', 'GB', 'gB', 'B', 'V', 'P', 'RP', 'R', 'rO', 'yO']
 
-// Analytics would only add noise (and a page view) to every run.
-const BLOCKED = /google-analytics\.com|googletagmanager\.com|doubleclick\.net|googlesyndication\.com/
+// Only the site itself and Google Fonts load. Anything else would add noise:
+// analytics (and a page view) on every run, and on Netlify deploy previews the
+// Netlify Drawer toolbar, which floats over the page.
+const ALLOWED_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com']
 
-export async function openApp(page) {
-  await page.route(BLOCKED, route => route.abort())
+export async function openApp(page, baseURL) {
+  const siteHost = new URL(baseURL).host
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url())
+    const allowed =
+      !url.protocol.startsWith('http') ||
+      url.host === siteHost ||
+      ALLOWED_HOSTS.includes(url.host)
+    return allowed ? route.continue() : route.abort()
+  })
   await page.goto('/', { waitUntil: 'networkidle' })
   await page.locator('#hue-circle').waitFor({ state: 'visible' })
   await page.evaluate(() => document.fonts.ready)
@@ -19,10 +29,11 @@ export async function openApp(page) {
 // looping ones (the "animation" preview) at a fixed point so every capture matches.
 //
 // Supported, in this order:
-// 1. window.__visualFreeze(): a hook a future version of the app may expose.
-//    It should end or skip running animations, stop looping ones at a fixed
-//    frame, and resolve when the page is still.
-// 2. The current app: Vue 2 + vue-animejs (anime.js 2.x), reached through $anime.
+// 1. window.__visualFreeze(): the hook the Nuxt 4 app exposes under automation
+//    (app/plugins/visual-freeze.client.js). It ends running one-shot
+//    animations, stops looping ones at their first frame, and resolves when
+//    the page is still.
+// 2. The old Nuxt 2 site: Vue 2 + vue-animejs (anime.js 2.x), through $anime.
 // 3. Otherwise: wait a fixed time and let toHaveScreenshot's stability check decide.
 export async function settle(page) {
   const how = await page.evaluate(async () => {

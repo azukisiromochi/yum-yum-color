@@ -1,21 +1,18 @@
 <template>
   <div>
-    <nuxt/>
+    <slot />
   </div>
 </template>
 
-<script>
-export default {
-  head: {
-    link: [
-      {
-        rel: 'stylesheet',
-        href:
-          'https://fonts.googleapis.com/css?family=Baloo+Thambi+2&display=swap'
-      }
-    ]
-  }
-}
+<script setup>
+useHead({
+  link: [
+    {
+      rel: 'stylesheet',
+      href: 'https://fonts.googleapis.com/css?family=Baloo+Thambi+2&display=swap'
+    }
+  ]
+})
 </script>
 
 <style lang="scss">

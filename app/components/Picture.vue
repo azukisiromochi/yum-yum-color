@@ -3,7 +3,7 @@
     :class="isMobile ? 'is-flex-touch' : ''"
     class="picture-container">
     <div class="frame"><img
-      :src="frame_image"
+      :src="frameImage"
       alt="picture frame"></div>
     <svg
       class="picture"
@@ -58,41 +58,27 @@
   </div>
 </template>
 
-<script>
-import Device from 'ismobilejs'
+<script setup>
+import { computed } from 'vue'
 
-export default {
-  props: {
-    colorCodes: {
-      type: Object,
-      required: true,
-      default: () => ({
-        bc: '#eec900',
-        c2: '#534aa0',
-        c3: '#534aa0',
-        c4: '#534aa0'
-      })
-    }
-  },
-  data: function() {
-    return {
-      bcStyle: { fill: this.colorCodes.bc },
-      c2Style: { fill: this.colorCodes.c2 },
-      c3Style: { fill: this.colorCodes.c3 },
-      c4Style: { fill: this.colorCodes.c4 },
-      frame_image: require('~/static/picture-frame.jpeg'),
-      isMobile: Device.any
-    }
-  },
-  mounted() {
-    this.$watch('colorCodes.bc', function(newVal, oldVal) {
-      this.bcStyle = { fill: this.colorCodes.bc }
-      this.c2Style = { fill: this.colorCodes.c2 }
-      this.c3Style = { fill: this.colorCodes.c3 }
-      this.c4Style = { fill: this.colorCodes.c4 }
+const props = defineProps({
+  colorCodes: {
+    type: Object,
+    default: () => ({
+      bc: '#eec900',
+      c2: '#534aa0',
+      c3: '#534aa0',
+      c4: '#534aa0'
     })
   }
-}
+})
+
+const { isMobile } = useDevice()
+const frameImage = '/picture-frame.jpeg'
+const bcStyle = computed(() => ({ fill: props.colorCodes.bc }))
+const c2Style = computed(() => ({ fill: props.colorCodes.c2 }))
+const c3Style = computed(() => ({ fill: props.colorCodes.c3 }))
+const c4Style = computed(() => ({ fill: props.colorCodes.c4 }))
 </script>
 
 <style lang="scss" scoped>

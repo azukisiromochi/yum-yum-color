@@ -13,7 +13,7 @@
             <div 
               v-show="tone === 'p'" 
               class="butterfly"><img 
-                :src="butterfly_img" 
+                :src="butterflyImg" 
                 alt="butterfly"></div>
           </div>
           <div class="tile tone-button-box t-is-ltg">
@@ -24,7 +24,7 @@
             <div 
               v-show="tone === 'ltg'" 
               class="butterfly"><img 
-                :src="butterfly_img" 
+                :src="butterflyImg" 
                 alt="butterfly"></div>
           </div>
           <div class="tile tone-button-box t-is-g">
@@ -35,7 +35,7 @@
             <div 
               v-show="tone === 'g'" 
               class="butterfly"><img 
-                :src="butterfly_img" 
+                :src="butterflyImg" 
                 alt="butterfly"></div>
           </div>
           <div class="tile tone-button-box t-is-dkg">
@@ -46,7 +46,7 @@
             <div 
               v-show="tone === 'dkg'" 
               class="butterfly"><img 
-                :src="butterfly_img" 
+                :src="butterflyImg" 
                 alt="butterfly"></div>
           </div>
         </div>
@@ -61,7 +61,7 @@
             <div 
               v-show="tone === 'lt'" 
               class="butterfly"><img 
-                :src="butterfly_img" 
+                :src="butterflyImg" 
                 alt="butterfly"></div>
           </div>
           <div class="tile tone-button-box  t-is-sf">
@@ -72,7 +72,7 @@
             <div 
               v-show="tone === 'sf'" 
               class="butterfly"><img 
-                :src="butterfly_img" 
+                :src="butterflyImg" 
                 alt="butterfly"></div>
           </div>
           <div class="tile tone-button-box t-is-d">
@@ -83,7 +83,7 @@
             <div 
               v-show="tone === 'd'" 
               class="butterfly"><img 
-                :src="butterfly_img" 
+                :src="butterflyImg" 
                 alt="butterfly"></div>
           </div>
           <div class="tile tone-button-box t-is-dk">
@@ -94,7 +94,7 @@
             <div 
               v-show="tone === 'dk'" 
               class="butterfly"><img 
-                :src="butterfly_img" 
+                :src="butterflyImg" 
                 alt="butterfly"></div>
           </div>
         </div>
@@ -109,7 +109,7 @@
             <div 
               v-show="tone === 'b'" 
               class="butterfly"><img 
-                :src="butterfly_img" 
+                :src="butterflyImg" 
                 alt="butterfly"></div>
           </div>
           <div class="tile tone-button-box t-is-s">
@@ -120,7 +120,7 @@
             <div 
               v-show="tone === 's'" 
               class="butterfly"><img 
-                :src="butterfly_img" 
+                :src="butterflyImg" 
                 alt="butterfly"></div>
           </div>
           <div class="tile tone-button-box t-is-dp">
@@ -131,7 +131,7 @@
             <div 
               v-show="tone === 'dp'" 
               class="butterfly"><img 
-                :src="butterfly_img" 
+                :src="butterflyImg" 
                 alt="butterfly"></div>
           </div>
         </div>
@@ -145,7 +145,7 @@
           <div 
             v-show="tone === 'v'" 
             class="butterfly"><img 
-              :src="butterfly_img" 
+              :src="butterflyImg" 
               alt="butterfly"></div>
         </div>
       </div>
@@ -153,80 +153,69 @@
   </div>
 </template>
 
-<script>
-import { mapMutations } from 'vuex'
-import Device from 'ismobilejs'
+<script setup>
+import { computed, onMounted, ref } from 'vue'
+import anime from 'animejs'
+import { useColorToneStore } from '~/stores/colorTone'
 
-export default {
-  data: function() {
-    return {
-      tone: '',
-      cIsX: 'c-is-Y',
-      butterfly_img: require('~/static/butterfly.png'),
-      isMobile: Device.any
-    }
-  },
-  mounted() {
-    this.$store.watch(
-      state => state.colorTone.selectColor,
-      selectColor => {
-        this.cIsX = 'c-is-' + selectColor
-      }
-    )
-    this.selectTone('v')
-  },
-  methods: {
-    selectTone: function(tone) {
-      const oldTone = this.tone
-      const newTone = tone
-      if (oldTone === newTone) return
+const store = useColorToneStore()
+const { isMobile } = useDevice()
+const butterflyImg = '/butterfly.png'
 
-      const fly = this.$anime({
-        targets: '.t-is-' + oldTone + ' .butterfly',
-        duration: 1000,
-        translateX: 20,
-        translateY: -30,
-        rotate: -10,
-        opacity: {
-          value: 0,
-          delay: 200
-        },
-        width: {
-          value: '-=20',
-          delay: 200
-        },
-        height: {
-          value: '-=20',
-          delay: 200
-        },
-        easing: 'easeInOutQuad'
-      })
-      fly.complete = () => {
-        this.tone = tone
-        this.$anime({
-          targets: '.t-is-' + newTone + ' .butterfly',
-          duration: 1000,
-          translateX: [-40, 0],
-          translateY: [-20, 0],
-          rotate: {
-            value: [60, 0],
-            delay: 250
-          },
-          opacity: {
-            value: [0, 1],
-            delay: 200
-          },
-          width: ['40px', '60px'],
-          height: ['40px', '60px'],
-          easing: 'easeInOutQuad'
-        })
-      }
-      this.changeColorTone(tone)
+// The tone whose butterfly is shown. It follows the store once the
+// butterfly has flown away from the previous tone.
+const tone = ref('')
+const cIsX = computed(() => 'c-is-' + store.selectColor)
+
+onMounted(() => {
+  selectTone('v')
+})
+
+function selectTone(newTone) {
+  const oldTone = tone.value
+  if (oldTone === newTone) return
+
+  const fly = anime({
+    targets: '.t-is-' + oldTone + ' .butterfly',
+    duration: 1000,
+    translateX: 20,
+    translateY: -30,
+    rotate: -10,
+    opacity: {
+      value: 0,
+      delay: 200
     },
-    ...mapMutations({
-      changeColorTone: 'colorTone/change'
+    width: {
+      value: '-=20',
+      delay: 200
+    },
+    height: {
+      value: '-=20',
+      delay: 200
+    },
+    easing: 'easeInOutQuad'
+  })
+  fly.complete = () => {
+    tone.value = newTone
+    anime({
+      targets: '.t-is-' + newTone + ' .butterfly',
+      duration: 1000,
+      translateX: [-40, 0],
+      translateY: [-20, 0],
+      rotate: {
+        value: [60, 0],
+        delay: 250
+      },
+      opacity: {
+        value: [0, 1],
+        delay: 200
+      },
+      width: ['40px', '60px'],
+      height: ['40px', '60px'],
+      easing: 'easeInOutQuad'
     })
   }
+  store.change(newTone)
 }
 </script>
 
