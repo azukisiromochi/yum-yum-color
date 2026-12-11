@@ -18,7 +18,8 @@ import { computed } from 'vue'
 
 // A type specimen in the scheme's colours. The frame's question, "What color
 // represents you today?", is set one word to a line, each word in its own
-// weight, size and colour on the base colour, and one word on a colour block.
+// weight, size and colour on the base colour, and one word on a colour block
+// that the words around it overlap a little.
 //
 // Colour roles (as in the picture preview):
 //   bc  background, and the text on the colour block
@@ -113,7 +114,8 @@ const colorVars = computed(() => ({
 
 .typo-you {
   align-self: flex-start;
-  margin-top: 3cqi;
+  /* The block tucks up under "represents", and "today?" leans on it. */
+  margin-top: -2cqi;
 
   & > span {
     display: inline-block;
@@ -127,8 +129,10 @@ const colorVars = computed(() => ({
 }
 
 .typo-today {
+  position: relative;
   align-self: flex-end;
-  margin-top: -3cqi;
+  margin-top: -7cqi;
+  margin-right: 4cqi;
   color: var(--typo-c2);
   font-family: 'Rock Salt', cursive;
   font-size: 9cqi;
