@@ -4,8 +4,8 @@
   <svg
     class="motif"
     viewBox="0 0 1014.875 747.297">
-    <!-- Moved up a little so the picture sits in the middle of the frame. -->
-    <g transform="translate(0 -55)">
+    <!-- Centred in the frame and enlarged a little. -->
+    <g transform="translate(507 373) scale(1.15) translate(-530 -486)">
       <!-- Shadows -->
       <g class="shade">
         <ellipse

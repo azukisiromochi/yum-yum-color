@@ -160,6 +160,12 @@ watch(colorScheme, () => nextFrameMotif())
     height: 100%;
   }
 
+  /* Bulma's narrow-screen overflow on .media-content showed a scrollbar
+     beside the name. Nothing there needs to scroll. */
+  & :deep(.preview .card .media-content) {
+    overflow: visible;
+  }
+
   /* The frame hangs on a plain wall that fills the box. */
   & :deep(.preview.is-frame) {
     padding: 1.25rem;
@@ -181,6 +187,9 @@ watch(colorScheme, () => nextFrameMotif())
 @media screen and (max-width: 1023px) {
   .techniques :deep(.previews) {
     grid-template-columns: minmax(0, 1fr);
+    /* Stacked, each box keeps its own height (same width), so the frame
+       has no empty wall above and below it. */
+    grid-auto-rows: auto;
   }
 }
 
