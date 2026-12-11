@@ -22,15 +22,15 @@
       :style="lineStyle"
       class="wreath-words"
       text-anchor="middle"
-      transform="rotate(-6 505.4 378.1)">
+      transform="rotate(-6 517.4 378.1)">
       <tspan
-        x="505.4"
+        x="517.4"
         y="344.1">What color</tspan>
       <tspan
-        x="505.4"
+        x="517.4"
         y="392.1">represents you</tspan>
       <tspan
-        x="505.4"
+        x="517.4"
         y="440.1">today?</tspan>
     </text>
   </svg>
@@ -57,6 +57,6 @@ const c4Style = computed(() => ({ fill: tint(props.colorCodes.c4) }))
 <style scoped>
 .wreath-words {
   font-family: 'Rock Salt', cursive;
-  font-size: 32px;
+  font-size: 30px;
 }
 </style>
