@@ -72,7 +72,9 @@ The flower wreath and the Art Deco lady in the picture frame are traced from pub
 
 ## Support
 
-If yum-yum COLOR is useful to you, you can support it through the "Buy me a coffee" link in the site footer ([buymeacoffee.com/azukisiromochi](https://www.buymeacoffee.com/azukisiromochi)). It is a plain link, with no widget script or popup.
+If this tool saves you time, you can buy me a coffee. Thank you! ☕
+
+<a href="https://www.buymeacoffee.com/azukisiromochi"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="50" width="178"></a>
 
 ## License
 

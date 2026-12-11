@@ -3,10 +3,11 @@
 // Order of the 12 hues on the hue circle, as in store/colorTone.js.
 export const HUES = ['Y', 'YG', 'G', 'GB', 'gB', 'B', 'V', 'P', 'RP', 'R', 'rO', 'yO']
 
-// Only the site itself and Google Fonts load. Anything else would add noise:
-// analytics (and a page view) on every run, and on Netlify deploy previews the
-// Netlify Drawer toolbar, which floats over the page.
-const ALLOWED_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com']
+// Only the site itself, Google Fonts and the Buy Me a Coffee button image in the
+// footer load. Anything else would add noise: analytics (and a page view) on every
+// run, and on Netlify deploy previews the Netlify Drawer toolbar, which floats over
+// the page.
+const ALLOWED_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.buymeacoffee.com']
 
 export async function openApp(page, baseURL) {
   const siteHost = new URL(baseURL).host

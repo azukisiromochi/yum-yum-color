@@ -72,7 +72,9 @@ yum-yum COLOR は、作者が色彩検定の勉強をしていたときに作っ
 
 ## 応援
 
-yum-yum COLOR を気に入っていただけたら、サイトのフッターにある「Buy me a coffee」のリンク（[buymeacoffee.com/azukisiromochi](https://www.buymeacoffee.com/azukisiromochi)）から応援できます。ただのリンクで、ウィジェットのスクリプトやポップアップは使っていません。
+このツールが役に立ったら、コーヒーを 1 杯おごってもらえるとうれしいです。☕
+
+<a href="https://www.buymeacoffee.com/azukisiromochi"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="50" width="178"></a>
 
 ## ライセンス
 
