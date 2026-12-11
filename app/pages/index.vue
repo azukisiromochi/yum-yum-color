@@ -1,7 +1,6 @@
 <template>
   <div>
     <nav
-      :class="isMobile ? 'is-flex-touch' : ''"
       class="navbar has-shadow is-spaced">
       <div class="navbar-brand">
         <a href="https://yumyumcolor.com">
@@ -11,9 +10,7 @@
             alt="yum-yum COLOR">
         </a>
       </div>
-      <div
-        :class="isMobile ? 'is-flex-touch' : ''"
-        class="navbar-end">
+      <div class="navbar-end">
         <div class="navbar-item">
           <span class="icon">
             <a
@@ -41,9 +38,7 @@
     </nav>
     <div class="container">
       <section class="section">
-        <div
-          :class="isTablet ? 'is-flex-touch' : ''"
-          class="columns">
+        <div class="columns">
           <div class="column"><HueCircle /></div>
           <div class="column"><ColorTone /></div>
         </div>
@@ -92,7 +87,6 @@ useHead({
   ]
 })
 
-const { isMobile, isTablet } = useDevice()
 const logoIcon = '/logo.png'
 </script>
 
@@ -145,15 +139,20 @@ a {
   }
 }
 
-/* mobile styles */
-.is-flex-touch {
-  &.navbar {
+/* Phones and tablets (up to 1023px): logo and icons centred in one row. */
+@media screen and (max-width: 1023px) {
+  .navbar {
+    display: flex;
     justify-content: center;
     padding: 10px;
   }
 
-  & .navbar-brand,
-  & .navbar-end {
+  .navbar-end {
+    display: flex;
+  }
+
+  .navbar-brand,
+  .navbar-end {
     margin: auto 10px;
   }
 }

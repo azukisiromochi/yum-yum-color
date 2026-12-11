@@ -1,7 +1,5 @@
 <template>
-  <div
-    id="hue-circle-container"
-    :class="isMobile ? 'is-flex-touch' : ''">
+  <div id="hue-circle-container">
     <canvas id="hue-circle"/>
     <div id="fork"><img
       :src="forkImg"
@@ -13,14 +11,22 @@
 </template>
 
 <script setup>
-import { onMounted, watch } from 'vue'
+import { onBeforeUnmount, onMounted, watch } from 'vue'
 import anime from 'animejs'
 import { useColorToneStore, HUES } from '~/stores/colorTone'
 
 const store = useColorToneStore()
-const { isMobile } = useDevice()
 const forkImg = '/fork.png'
 let lastRotate = 0
+
+// Same width as the CSS media query below.
+const NARROW_SCREEN = '(max-width: 1023px)'
+let narrowScreen = null
+const redraw = () => makeHueCircle(Object.values(store.colors))
+
+onBeforeUnmount(() => {
+  narrowScreen?.removeEventListener('change', redraw)
+})
 
 onMounted(() => {
   watch(
@@ -28,6 +34,11 @@ onMounted(() => {
     colors => makeHueCircle(Object.values(colors))
   )
   makeHueCircle(Object.values(store.colors))
+
+  // The circle is smaller on narrow screens (see the CSS below). The canvas
+  // takes its size from the container, so draw it again when that changes.
+  narrowScreen = window.matchMedia(NARROW_SCREEN)
+  narrowScreen.addEventListener('change', redraw)
 
   anime({
     targets: '#fork',
@@ -164,16 +175,19 @@ function calRotate(src) {
     margin: auto;
   }
 
-  &.is-flex-touch {
+}
+
+/* Phones and tablets (up to 1023px): a smaller circle. */
+@media screen and (max-width: 1023px) {
+  #hue-circle-container {
+    display: flex;
     width: 325px;
     height: 325px;
-    margin: auto;
 
     & #fork,
     & #cover {
       width: 325px;
       height: 325px;
-      margin: auto;
     }
   }
 }
