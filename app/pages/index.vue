@@ -96,31 +96,26 @@ const { isMobile, isTablet } = useDevice()
 const logoIcon = '/logo.png'
 </script>
 
-<style lang="scss" scoped>
-$grey-dark: hsl(0, 0%, 29%);
-$grey: hsl(0, 0%, 48%);
-$grey-light: hsl(0, 0%, 71%);
-
+<style scoped>
 a {
-  color: $grey-light;
+  color: var(--grey-light);
+
   &:hover {
-    color: $grey;
+    color: var(--grey);
   }
 }
 
 .container {
   min-height: 100vh;
-
   display: flex;
   flex-direction: column;
-
   justify-content: center;
   text-align: center;
+  -webkit-tap-highlight-color: transparent;
 
-  section {
+  & section {
     width: 100%;
   }
-  -webkit-tap-highlight-color: transparent;
 }
 
 .logo {
@@ -139,23 +134,26 @@ a {
 
 .footer {
   font-family: 'Slabo 27px' !important;
-  color: $grey-dark;
-  a {
-    color: $grey-dark;
+  color: var(--grey-dark);
+
+  & a {
+    color: var(--grey-dark);
+
     &:hover {
-      color: $grey-light;
+      color: var(--grey-light);
     }
   }
 }
 
-// mobile styles
+/* mobile styles */
 .is-flex-touch {
   &.navbar {
     justify-content: center;
     padding: 10px;
   }
-  .navbar-brand,
-  .navbar-end {
+
+  & .navbar-brand,
+  & .navbar-end {
     margin: auto 10px;
   }
 }

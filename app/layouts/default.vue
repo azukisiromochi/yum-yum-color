@@ -15,19 +15,20 @@ useHead({
 })
 </script>
 
-<style lang="scss">
+<style>
 html {
   font-size: 16px;
   word-spacing: 1px;
   box-sizing: border-box;
-  body {
-    font-family: 'Baloo Thambi 2' !important;
-  }
+}
+
+html body {
+  font-family: 'Baloo Thambi 2' !important;
 }
 
 *,
-*:before,
-*:after {
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
 }

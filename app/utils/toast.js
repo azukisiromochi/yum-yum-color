@@ -1,6 +1,6 @@
 // A small stand-in for vue-toasted (Vue 2 only): the same look and position
 // ("outline" and "bubble" themes, top center), without the dependency.
-// Styles are adapted from vue-toasted 1.1.26 (MIT) in assets/main.scss.
+// Styles are adapted from vue-toasted 1.1.26 (MIT) in assets/toast.css.
 
 const DURATION = 2000
 const ANIMATION_MS = 300

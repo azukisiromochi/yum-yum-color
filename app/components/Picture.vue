@@ -81,33 +81,36 @@ const c3Style = computed(() => ({ fill: props.colorCodes.c3 }))
 const c4Style = computed(() => ({ fill: props.colorCodes.c4 }))
 </script>
 
-<style lang="scss" scoped>
+<style scoped>
 .picture-container {
   position: relative;
   width: 100%;
 }
+
 .picture {
   position: absolute;
   top: 43px;
   left: 43px;
   width: 312px;
 }
+
 .frame {
   pointer-events: none;
   width: 400px;
 }
 
-// mobile styles
+/* mobile styles */
 .is-flex-touch {
-  .picture {
+  & .picture {
     top: 32px;
     left: 32px;
     width: 234px;
   }
-  .frame {
+
+  & .frame {
     width: 300px;
 
-    img {
+    & img {
       max-width: 300px;
     }
   }

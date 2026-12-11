@@ -99,11 +99,7 @@ export default {
 }
 </script>
 
-<style lang="scss" scoped>
-$white: hsl(0, 0%, 100%);
-$grey-dark: hsl(0, 0%, 29%);
-$grey-light: hsl(0, 0%, 71%);
-
+<style scoped>
 .is-dyad,
 .is-triad,
 .is-split-complementary,
@@ -111,53 +107,50 @@ $grey-light: hsl(0, 0%, 71%);
 .is-tetrad {
   margin: 20px;
 
-  :deep(.column) {
+  & :deep(.column) {
     margin-bottom: 10px;
   }
 
-  :deep(.color-scheme) {
+  & :deep(.color-scheme) {
     font-family: 'Slabo 27px' !important;
     cursor: url('/color-palette.png') 16 16, pointer;
     margin-top: 10px;
     margin-bottom: 30px;
   }
 
-  :deep(.card) {
+  & :deep(.card) {
     margin: auto;
     min-width: 300px;
     max-width: 400px;
-
-    .card-header {
-      .delete {
-        margin: 5px;
-      }
-    }
   }
 
-  :deep(.hero) {
-    .title,
-    .subtitle {
-      font-family: 'Slabo 27px' !important;
-      color: $grey-light;
-    }
+  & :deep(.card .card-header .delete) {
+    margin: 5px;
+  }
+
+  & :deep(.hero .title),
+  & :deep(.hero .subtitle) {
+    font-family: 'Slabo 27px' !important;
+    color: var(--grey-light);
   }
 }
-// radio style
-.tile {
-  &.box {
-    background: transparent;
-  }
+
+/* radio style */
+.tile.box {
+  background: transparent;
 }
+
 .color-scheme-radio {
   width: 100%;
   margin: 1em auto;
 
-  input[type='radio'] {
+  & input[type='radio'] {
     position: absolute;
     z-index: -1;
     opacity: 0;
   }
-  label {
+
+  & label {
     position: relative;
     display: inline-block;
     margin: 1% 2%;
@@ -165,7 +158,7 @@ $grey-light: hsl(0, 0%, 71%);
     padding-left: 35px;
     cursor: pointer;
 
-    &:before {
+    &::before {
       position: absolute;
       z-index: -1;
       top: 0;
@@ -174,27 +167,30 @@ $grey-light: hsl(0, 0%, 71%);
       width: 24px;
       height: 24px;
       content: ' ';
-      border: 2px solid $grey-dark;
+      border: 2px solid var(--grey-dark);
       border-radius: 4px;
     }
   }
-  input[type='radio'] + label::before {
+
+  & input[type='radio'] + label::before {
     border-radius: 18px;
   }
-  input[type='radio']:checked + label {
-    padding-left: 10px;
-    color: $white;
 
-    &:before {
+  & input[type='radio']:checked + label {
+    padding-left: 10px;
+    color: var(--white);
+
+    &::before {
       top: 0;
       width: 100%;
       height: 100%;
-      background: $grey-dark;
+      background: var(--grey-dark);
     }
   }
+
   /* Transition */
-  label,
-  label::before {
+  & label,
+  & label::before {
     transition: 0.25s all ease;
   }
 }

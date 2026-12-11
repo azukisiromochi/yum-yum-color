@@ -219,11 +219,9 @@ function selectTone(newTone) {
 }
 </script>
 
-<style lang="scss">
-#tone-container {
-  .columns {
-    align-items: center;
-  }
+<style>
+#tone-container .columns {
+  align-items: center;
 }
 
 .tone-button-box {
@@ -244,11 +242,12 @@ function selectTone(newTone) {
   text-align: center;
   transition: 0.2s ease-in-out;
   cursor: url('/flower.png') 16 16, pointer;
+
+  &:hover {
+    animation: bounce 2s ease-in-out;
+  }
 }
 
-.tone-button:hover {
-  animation: bounce 2s ease-in-out;
-}
 @keyframes bounce {
   5% {
     transform: scale(1.1, 0.8);
@@ -269,15 +268,13 @@ function selectTone(newTone) {
   left: 15px;
 }
 
-// mobile styles
-.is-flex-touch {
-  .tone-button {
-    margin: 5px;
-    display: inline-block;
-    width: 55px;
-    height: 55px;
-    line-height: 55px;
-    cursor: url('/flower.png') 16 16, pointer;
-  }
+/* mobile styles */
+.is-flex-touch .tone-button {
+  margin: 5px;
+  display: inline-block;
+  width: 55px;
+  height: 55px;
+  line-height: 55px;
+  cursor: url('/flower.png') 16 16, pointer;
 }
 </style>
