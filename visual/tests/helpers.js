@@ -19,10 +19,11 @@ export async function openApp(page) {
 // looping ones (the "animation" preview) at a fixed point so every capture matches.
 //
 // Supported, in this order:
-// 1. window.__visualFreeze(): a hook a future version of the app may expose.
-//    It should end or skip running animations, stop looping ones at a fixed
-//    frame, and resolve when the page is still.
-// 2. The current app: Vue 2 + vue-animejs (anime.js 2.x), reached through $anime.
+// 1. window.__visualFreeze(): the hook the Nuxt 4 app exposes under automation
+//    (app/plugins/visual-freeze.client.js). It ends running one-shot
+//    animations, stops looping ones at their first frame, and resolves when
+//    the page is still.
+// 2. The old Nuxt 2 site: Vue 2 + vue-animejs (anime.js 2.x), through $anime.
 // 3. Otherwise: wait a fixed time and let toHaveScreenshot's stability check decide.
 export async function settle(page) {
   const how = await page.evaluate(async () => {

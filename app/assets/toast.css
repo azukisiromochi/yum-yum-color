@@ -1,0 +1,59 @@
+/* Toast styles adapted from vue-toasted 1.1.26 (MIT, Shakeeb Sadikeen),
+   limited to what yum-yum COLOR uses: top center, "outline" and "bubble". */
+.toasted-container {
+  position: fixed;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+}
+
+.toasted-container.top-center {
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.toasted-container .toasted {
+  top: 35px;
+  width: auto;
+  clear: both;
+  margin-top: 10px;
+  position: relative;
+  max-width: 100%;
+  height: auto;
+  word-break: normal;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: inherit;
+  opacity: 0;
+}
+
+.toasted {
+  padding: 0 20px;
+}
+
+.toasted.bubble {
+  border-radius: 30px;
+  min-height: 38px;
+  line-height: 1.1em;
+  background-color: #ff7043;
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 300;
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+}
+
+.toasted.outline {
+  border-radius: 30px;
+  min-height: 38px;
+  line-height: 1.1em;
+  background-color: #fff;
+  border: 1px solid #676767;
+  padding: 0 20px;
+  font-size: 15px;
+  color: #676767;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  font-weight: 700;
+}

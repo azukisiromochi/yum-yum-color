@@ -111,18 +111,18 @@ $grey-light: hsl(0, 0%, 71%);
 .is-tetrad {
   margin: 20px;
 
-  /deep/ .column {
+  :deep(.column) {
     margin-bottom: 10px;
   }
 
-  /deep/ .color-scheme {
+  :deep(.color-scheme) {
     font-family: 'Slabo 27px' !important;
     cursor: url('/color-palette.png') 16 16, pointer;
     margin-top: 10px;
     margin-bottom: 30px;
   }
 
-  /deep/ .card {
+  :deep(.card) {
     margin: auto;
     min-width: 300px;
     max-width: 400px;
@@ -134,7 +134,7 @@ $grey-light: hsl(0, 0%, 71%);
     }
   }
 
-  /deep/ .hero {
+  :deep(.hero) {
     .title,
     .subtitle {
       font-family: 'Slabo 27px' !important;

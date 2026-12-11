@@ -4,10 +4,11 @@ name: Visual baseline
 # update:  screenshot a site and commit the images to visual/baseline/ on the
 #          current branch (never the default branch).
 #
-# Pull requests compare. If the branch has no baseline yet, the pull request
-# run makes the first one instead (update) and commits it to the branch.
-# Once this workflow is on the default branch, it can also be run by hand on
-# any branch, with either mode and any URL (for example a Netlify deploy preview).
+# Pull requests build the app from the branch, serve it on the runner and
+# compare it with the baseline. If the branch has no baseline yet, the run
+# makes the first one instead (update) and commits it to the branch.
+# It can also be run by hand on any branch, with either mode, against the
+# branch's own build ("local") or any URL (the live site, a Netlify deploy preview).
 on:
   pull_request:
   workflow_dispatch:
@@ -18,9 +19,9 @@ on:
         options: [compare, update]
         default: compare
       base_url:
-        description: 'Site to screenshot'
+        description: 'Site to screenshot: local (build this branch) or a URL'
         type: string
-        default: 'https://yumyumcolor.com'
+        default: 'local'
 
 permissions:
   contents: read
@@ -38,7 +39,8 @@ jobs:
       contents: write
     env:
       CI: 'true'
-      VISUAL_BASE_URL: ${{ inputs.base_url || 'https://yumyumcolor.com' }}
+      # local = build this branch and serve it on the runner; otherwise a URL.
+      TARGET: ${{ inputs.base_url || 'local' }}
       BRANCH: ${{ github.head_ref || github.ref_name }}
       DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
     defaults:
@@ -55,7 +57,35 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: visual/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            visual/package-lock.json
+
+      - name: Build the app
+        if: env.TARGET == 'local'
+        working-directory: .
+        run: |
+          npm ci
+          npm run generate
+
+      - name: Serve the built app
+        if: env.TARGET == 'local'
+        working-directory: .
+        run: |
+          nohup python3 -m http.server 4173 --bind 127.0.0.1 --directory .output/public > "$RUNNER_TEMP/serve.log" 2>&1 &
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:4173/ > /dev/null && break
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4173/ > /dev/null
+
+      - name: Choose site
+        run: |
+          if [ "$TARGET" = local ]; then
+            echo "VISUAL_BASE_URL=http://127.0.0.1:4173" >> "$GITHUB_ENV"
+          else
+            echo "VISUAL_BASE_URL=$TARGET" >> "$GITHUB_ENV"
+          fi
 
       - run: npm ci
 
