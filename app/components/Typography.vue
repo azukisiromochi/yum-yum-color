@@ -1,47 +1,29 @@
 <template>
   <div
+    :class="colorClasses.bc"
     :style="colorVars"
     class="typography">
-    <header
-      :class="colorClasses.bc"
-      class="typo-header">
-      <span class="typo-logo">yum-yum COLOR</span>
-      <span class="typo-nav">
-        <span>Home</span>
-        <span>About</span>
-      </span>
-    </header>
-    <div class="typo-main">
-      <p class="typo-kicker">Today's palette</p>
-      <h3 class="typo-heading">Colors that taste good</h3>
-      <p class="typo-body">
-        Pick a hue and a tone, then see how the scheme reads on a real screen:
-        headings, body text, <a class="typo-link">links</a> and buttons.
-      </p>
-      <div class="typo-actions">
-        <span
-          :class="colorClasses.c2"
-          class="typo-button">Get started</span>
-        <span class="typo-button is-outlined">Learn more</span>
-      </div>
+    <div class="typo-words">
+      <span class="typo-thin">sweet</span>
+      <span class="typo-small is-top">yum-yum</span>
+      <span class="typo-bold">color</span>
+      <span class="typo-small is-bottom">palette</span>
     </div>
-    <footer
-      :class="colorClasses.c4"
-      class="typo-footer">© yum-yum COLOR</footer>
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue'
 
-// A small "text screen" in the scheme's colours: a header bar, a heading, body
-// text, a link and buttons, so you can see how the colours read as text and
-// where the header meets the main area.
+// A type specimen in the scheme's colours: the base colour fills the box, and
+// the other colours are big overlapping words in one family at very different
+// weights and sizes. It shows how the colours read as letters, not as a UI.
 //
 // Colour roles (as in the picture preview):
-//   bc  header bar         c2  heading and main button
-//   c3  accents (kicker, header line, link, outlined button)
-//   c4  footer bar
+//   bc  background
+//   c2  the big bold word
+//   c3  the big thin word
+//   c4  the two small words
 const props = defineProps({
   colorCodes: {
     type: Object,
@@ -53,138 +35,137 @@ const props = defineProps({
   }
 })
 
+// The specimen's own face, with a thin and a heavy weight. Only this preview
+// uses it, so the rest of the site keeps its fonts as they are.
+useHead({
+  link: [
+    {
+      rel: 'stylesheet',
+      href: 'https://fonts.googleapis.com/css2?family=Poppins:wght@200;800&display=swap'
+    }
+  ]
+})
+
 const colorVars = computed(() => ({
   '--typo-c2': props.colorCodes.c2,
-  '--typo-c3': props.colorCodes.c3
+  '--typo-c3': props.colorCodes.c3,
+  '--typo-c4': props.colorCodes.c4
 }))
 </script>
 
 <style scoped>
 .typography {
-  display: flex;
-  flex-direction: column;
+  /* Type sizes follow the box width (cqi), so the specimen fits any column.
+     The box has the picture frame's proportions (399 x 317). */
+  container-type: inline-size;
+  position: relative;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 399 / 317;
   overflow: hidden;
-  text-align: left;
-  background-color: var(--white);
   box-shadow: var(--shadow);
-  color: var(--grey-dark);
+  font-family: 'Poppins', sans-serif;
+  line-height: 1;
+  text-align: left;
 
   /* Colours fade into each other when the hue or tone changes. */
+  &,
   & * {
     transition:
       background-color 0.6s ease,
-      color 0.6s ease,
-      border-color 0.6s ease,
-      text-decoration-color 0.6s ease;
+      color 0.6s ease;
   }
 }
 
-/* Header and main area meet at a line in the accent colour. */
-.typo-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.75rem 1rem;
-  border-bottom: 5px solid var(--typo-c3);
+/* The words sit as one group in the middle of the box and overlap; the big
+   ones run off the edges. */
+.typo-words {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%);
 }
 
-.typo-logo {
-  font-family: 'Rock Salt', cursive;
-  font-size: 0.85rem;
-  white-space: nowrap;
-}
-
-.typo-nav {
-  display: flex;
-  gap: 0.6rem;
-  font-size: 0.8rem;
-  opacity: 0.85;
-}
-
-.typo-main {
-  flex: 1;
-  padding: 1rem 1rem 1.25rem;
-}
-
-.typo-kicker {
-  margin-bottom: 0.25rem;
+.typo-thin {
+  display: block;
+  margin-left: -2cqi;
   color: var(--typo-c3);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 33cqi;
+  font-weight: 200;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
 }
 
-.typo-heading {
-  margin-bottom: 0.5rem;
+.typo-bold {
+  position: relative;
+  display: block;
+  margin-top: -11cqi;
+  margin-left: 9cqi;
   color: var(--typo-c2);
-  font-family: 'Slabo 27px', serif;
-  font-size: 1.6rem;
-  line-height: 1.15;
+  font-size: 34cqi;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.85;
 }
 
-.typo-body {
-  margin-bottom: 1rem;
-  font-size: 0.9rem;
-  line-height: 1.5;
-}
+.typo-small {
+  position: absolute;
+  z-index: 1;
+  color: var(--typo-c4);
+  font-weight: 200;
+  white-space: nowrap;
 
-.typo-link {
-  color: var(--typo-c3);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
+  &.is-top {
+    top: 4cqi;
+    right: 3cqi;
+    font-size: 8cqi;
+  }
 
-.typo-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.typo-button {
-  display: inline-block;
-  padding: 0.35rem 0.9rem;
-  border: 2px solid transparent;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 700;
-
-  &.is-outlined {
-    border-color: var(--typo-c3);
-    color: var(--typo-c3);
+  &.is-bottom {
+    right: 2cqi;
+    bottom: -6cqi;
+    font-size: 13cqi;
   }
 }
 
-.typo-footer {
-  padding: 0.4rem 1rem;
-  font-size: 0.75rem;
-}
-
-/* When this technique is picked, the text rises in, one line after another. */
-.is-active .typo-main > * {
-  animation: typo-rise 0.5s ease both;
-
-  &:nth-child(2) {
-    animation-delay: 0.08s;
+/* When this technique is picked, the words settle into place one by one. */
+.is-active {
+  & .typo-thin {
+    animation: typo-in-left 0.7s ease both;
   }
 
-  &:nth-child(3) {
-    animation-delay: 0.16s;
+  & .typo-bold {
+    animation: typo-track 0.7s 0.1s ease both;
   }
 
-  &:nth-child(4) {
-    animation-delay: 0.24s;
+  & .typo-small {
+    animation: typo-fade 0.5s 0.4s ease both;
   }
 }
 
-@keyframes typo-rise {
+@keyframes typo-in-left {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateX(-8%);
+  }
+}
+
+@keyframes typo-track {
+  from {
+    opacity: 0;
+    letter-spacing: 0.12em;
+  }
+}
+
+@keyframes typo-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-active * {
+    animation: none !important;
   }
 }
 </style>

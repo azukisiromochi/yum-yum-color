@@ -166,11 +166,6 @@ watch(colorScheme, () => nextFrameMotif())
     overflow: visible;
   }
 
-  /* The frame hangs on a plain wall that fills the box. */
-  & :deep(.preview.is-frame) {
-    padding: 1.25rem;
-    background: var(--white-ter);
-  }
 
   & :deep(.card .card-header .delete) {
     margin: 5px;
