@@ -34,11 +34,16 @@
         <label for="cs--tetrad">Tetrad</label>
       </div>
     </div>
-    <dyad v-show="colorScheme === 'dyad'"/>
-    <triad v-show="colorScheme === 'triad'"/>
-    <split-complementary v-show="colorScheme === 'split-comp'"/>
-    <analogous v-show="colorScheme === 'analogous'"/>
-    <tetrad v-show="colorScheme === 'tetrad'"/>
+    <!-- All five sit in the same grid cell, so the tallest one sets the height
+         and the page doesn't jump when the technique changes. -->
+    <div class="techniques">
+      <component
+        :is="t.component"
+        v-for="t in TECHNIQUES"
+        :key="t.value"
+        :class="{ 'is-active': colorScheme === t.value }"
+        :inert="colorScheme !== t.value"/>
+    </div>
     <div class="tile box">
       <div class="color-scheme-radio">
         <input
@@ -76,30 +81,43 @@
   </div>
 </template>
 
-<script>
+<script setup>
+import { ref, watch } from 'vue'
 import Dyad from '~/components/Dyad.vue'
 import Triad from '~/components/Triad.vue'
 import SplitComplementary from '~/components/SplitComplementary.vue'
 import Analogous from '~/components/Analogous.vue'
 import Tetrad from '~/components/Tetrad.vue'
 
-export default {
-  components: {
-    dyad: Dyad,
-    triad: Triad,
-    'split-complementary': SplitComplementary,
-    analogous: Analogous,
-    tetrad: Tetrad
-  },
-  data: function() {
-    return {
-      colorScheme: 'dyad'
-    }
-  }
-}
+const TECHNIQUES = [
+  { value: 'dyad', component: Dyad },
+  { value: 'triad', component: Triad },
+  { value: 'split-comp', component: SplitComplementary },
+  { value: 'analogous', component: Analogous },
+  { value: 'tetrad', component: Tetrad }
+]
+
+const colorScheme = ref('dyad')
+
+// The picture frame shows the next motif each time a technique is picked.
+const { next: nextFrameMotif } = useFrameMotif()
+watch(colorScheme, () => nextFrameMotif())
 </script>
 
 <style scoped>
+.techniques {
+  display: grid;
+
+  & > * {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+
+  & > .is-active {
+    visibility: visible;
+  }
+}
+
 .is-dyad,
 .is-triad,
 .is-split-complementary,
@@ -118,10 +136,34 @@ export default {
     margin-bottom: 30px;
   }
 
-  & :deep(.card) {
-    margin: auto;
-    min-width: 300px;
-    max-width: 400px;
+  /* Card, typography and picture frame: three boxes of the same size, side by
+     side on wide screens and stacked on phones and tablets. */
+  & :deep(.previews) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 1.5rem;
+    justify-items: center;
+    margin-top: 0.75rem;
+  }
+
+  & :deep(.preview) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 360px;
+  }
+
+  & :deep(.preview .card) {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* The frame hangs on a plain wall that fills the box. */
+  & :deep(.preview.is-frame) {
+    padding: 1.25rem;
+    background: var(--white-ter);
   }
 
   & :deep(.card .card-header .delete) {
@@ -132,6 +174,13 @@ export default {
   & :deep(.hero .subtitle) {
     font-family: 'Slabo 27px' !important;
     color: var(--grey-light);
+  }
+}
+
+/* Phones and tablets (up to 1023px): the previews stack in one column. */
+@media screen and (max-width: 1023px) {
+  .techniques :deep(.previews) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

@@ -26,8 +26,8 @@
     </div>
     <div
       :class="tIsX"
-      class="columns">
-      <div class="column">
+      class="previews">
+      <div class="preview">
         <div class="card">
           <header
             :class="cIs[0]"
@@ -98,10 +98,12 @@
           </div>
         </div>
       </div>
-      <div class="column">
-        <Animation :color-codes="colorCodes"/>
+      <div class="preview">
+        <Typography
+          :color-codes="colorCodes"
+          :color-classes="colorClasses"/>
       </div>
-      <div class="column">
+      <div class="preview is-frame">
         <PictureFrame :color-codes="colorCodes"/>
       </div>
     </div>
@@ -109,10 +111,10 @@
 </template>
 
 <script setup>
-import Animation from '~/components/Animation.vue'
+import Typography from '~/components/Typography.vue'
 import PictureFrame from '~/components/Picture.vue'
 
-const { cIs, code, tIsX, colorCodes } = useColorScheme('dyad')
+const { cIs, code, tIsX, colorCodes, colorClasses } = useColorScheme('dyad')
 const copyColorCode = useCopyColorCode()
 const transparentImage = '/transparent.png'
 </script>

@@ -5,7 +5,9 @@ import { useColorToneStore } from '~/stores/colorTone'
 // `technique` is a store getter: dyad, triad, splitComplementary, analogous or tetrad.
 //
 // cIs[i] / code[i]: CSS class and colour code of the i-th colour (0 = selected hue).
-// colorCodes: the four colours used by the animation and picture previews.
+// colorCodes / colorClasses: the four colour roles (bc = base, c2, c3, c4) used
+// by the typography and picture previews, as HEX codes and as c-is-* classes.
+// A technique with fewer colours repeats c2.
 export function useColorScheme(technique) {
   const store = useColorToneStore()
 
@@ -18,5 +20,10 @@ export function useColorScheme(technique) {
     return { bc: c[0], c2: c[1], c3: c[2] ?? c[1], c4: c[3] ?? c[1] }
   })
 
-  return { cIs, code, tIsX, colorCodes }
+  const colorClasses = computed(() => {
+    const c = cIs.value
+    return { bc: c[0], c2: c[1], c3: c[2] ?? c[1], c4: c[3] ?? c[1] }
+  })
+
+  return { cIs, code, tIsX, colorCodes, colorClasses }
 }
