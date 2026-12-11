@@ -1,7 +1,5 @@
 <template>
-  <div
-    :class="isMobile ? 'is-flex-touch' : ''"
-    class="picture-container">
+  <div class="picture-container">
     <div class="frame"><img
       :src="frameImage"
       alt="picture frame"></div>
@@ -73,7 +71,6 @@ const props = defineProps({
   }
 })
 
-const { isMobile } = useDevice()
 const frameImage = '/picture-frame.jpeg'
 const bcStyle = computed(() => ({ fill: props.colorCodes.bc }))
 const c2Style = computed(() => ({ fill: props.colorCodes.c2 }))
@@ -99,15 +96,19 @@ const c4Style = computed(() => ({ fill: props.colorCodes.c4 }))
   width: 400px;
 }
 
-/* mobile styles */
-.is-flex-touch {
-  & .picture {
+/* Phones and tablets (up to 1023px): a smaller frame. */
+@media screen and (max-width: 1023px) {
+  .picture-container {
+    display: flex;
+  }
+
+  .picture {
     top: 32px;
     left: 32px;
     width: 234px;
   }
 
-  & .frame {
+  .frame {
     width: 300px;
 
     & img {

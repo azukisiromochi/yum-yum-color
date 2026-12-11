@@ -14,7 +14,7 @@
       </div>
     </section>
     <div
-      :class="isTablet ? tIsX + ' is-flex-touch' : tIsX"
+      :class="tIsX"
       class="columns color-scheme">
       <div
         :class="cIs[0]"
@@ -118,7 +118,6 @@ import Animation from '~/components/Animation.vue'
 import PictureFrame from '~/components/Picture.vue'
 
 const { cIs, code, tIsX, colorCodes } = useColorScheme('analogous')
-const { isTablet } = useDevice()
 const copyColorCode = useCopyColorCode()
 const transparentImage = '/transparent.png'
 </script>

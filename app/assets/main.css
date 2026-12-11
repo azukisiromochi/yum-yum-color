@@ -608,10 +608,6 @@ span {
 }
 
 @media screen and (max-width: 1023px) {
-  .is-flex-touch {
-    display: flex !important;
-  }
-
   .is-hidden-touch {
     display: none !important;
   }

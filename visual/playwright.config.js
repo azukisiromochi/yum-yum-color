@@ -48,7 +48,7 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } }
     },
     {
-      // A phone user agent, so the app's own mobile layout (ismobilejs) kicks in.
+      // A phone: narrow screen, so the app's mobile layout (CSS media queries) applies.
       name: 'mobile',
       use: { ...devices['Pixel 7'] }
     }

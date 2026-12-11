@@ -1,8 +1,6 @@
 <template>
   <div id="tone-container">
-    <div 
-      :class="isMobile ? 'is-flex-touch' : ''" 
-      class="columns">
+    <div class="columns">
       <div class="column">
         <div class="tile is-vertical">
           <div class="tile tone-button-box t-is-p">
@@ -159,7 +157,6 @@ import anime from 'animejs'
 import { useColorToneStore } from '~/stores/colorTone'
 
 const store = useColorToneStore()
-const { isMobile } = useDevice()
 const butterflyImg = '/butterfly.png'
 
 // The tone whose butterfly is shown. It follows the store once the
@@ -268,13 +265,18 @@ function selectTone(newTone) {
   left: 15px;
 }
 
-/* mobile styles */
-.is-flex-touch .tone-button {
-  margin: 5px;
-  display: inline-block;
-  width: 55px;
-  height: 55px;
-  line-height: 55px;
-  cursor: url('/flower.png') 16 16, pointer;
+/* Phones and tablets (up to 1023px): the four columns stay side by side,
+   with smaller buttons. */
+@media screen and (max-width: 1023px) {
+  #tone-container .columns {
+    display: flex;
+  }
+
+  .tone-button {
+    margin: 5px;
+    width: 55px;
+    height: 55px;
+    line-height: 55px;
+  }
 }
 </style>
