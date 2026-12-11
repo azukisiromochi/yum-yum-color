@@ -12,3 +12,9 @@
 # Cache headers (including a fresh /sw.js) come from dist/_headers, which the
 # build writes.
 
+
+# Google Analytics 4, production only. Deploy previews and branch deploys
+# build without it, so they send no analytics. The ID is public (it appears
+# in the page source).
+[context.production.environment]
+  NUXT_PUBLIC_GA_ID = "G-T6XS4TZJ99"
