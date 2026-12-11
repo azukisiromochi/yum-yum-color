@@ -55,6 +55,10 @@
               target="_blank"
               rel="noopener"
               href="https://twitter.com/azukisiromochi">@azukisiromochi</a></p>
+            <p><a
+              target="_blank"
+              rel="noopener"
+              href="https://www.buymeacoffee.com/azukisiromochi">Buy me a coffee</a></p>
           </div>
         </div>
         <div class="column">

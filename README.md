@@ -70,6 +70,10 @@ yum-yum COLOR was made while the author was studying for 色彩検定, a Japanes
 
 The flower wreath and the Art Deco lady in the picture frame are traced from public-domain images provided by LittleDream.
 
+## Support
+
+If yum-yum COLOR is useful to you, you can support it through the "Buy me a coffee" link in the site footer ([buymeacoffee.com/azukisiromochi](https://www.buymeacoffee.com/azukisiromochi)). It is a plain link, with no widget script or popup.
+
 ## License
 
 yum-yum COLOR is released under the [MIT](LICENSE) license.
