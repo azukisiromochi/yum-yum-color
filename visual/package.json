@@ -1,0 +1,18 @@
+{
+  "name": "yum-yum-color-visual",
+  "private": true,
+  "description": "Visual baseline capture and comparison for yum-yum COLOR (Playwright).",
+  "type": "module",
+  "scripts": {
+    "capture": "playwright test --update-snapshots=all",
+    "compare": "playwright test",
+    "list": "playwright test --list",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
