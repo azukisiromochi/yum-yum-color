@@ -48,9 +48,11 @@ test.describe('techniques', () => {
 
 test('previews', async ({ page }) => {
   const dyad = page.locator('.is-dyad')
-  // Scroll the previews into view and let the page settle first: on the phone
-  // layout the first element capture was sometimes taken a few pixels off.
-  await dyad.locator('.previews').scrollIntoViewIfNeeded()
+  // Make the window tall enough to show the whole page, so no capture has to
+  // scroll: on the phone layout a capture after scrolling was sometimes taken
+  // a few pixels off. Then let the page settle.
+  const { width } = page.viewportSize()
+  await page.setViewportSize({ width, height: 3200 })
   await page.evaluate(() => new Promise(resolve =>
     requestAnimationFrame(() => requestAnimationFrame(resolve))))
   await expect(dyad.locator('.screen')).toHaveScreenshot('13-preview-screen.png')
