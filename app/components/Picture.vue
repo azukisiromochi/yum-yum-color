@@ -4,16 +4,21 @@
       :src="frameImage"
       alt="picture frame"></div>
     <div class="picture">
-      <PictureMotif :color-codes="colorCodes"/>
+      <component
+        :is="motifComponent"
+        :color-codes="colorCodes"/>
     </div>
   </div>
 </template>
 
 <script setup>
+import { computed, defineAsyncComponent } from 'vue'
 import PictureMotif from '~/components/PictureMotif.vue'
 
-// The picture in the frame: an SVG recoloured with the four colour roles
-// (bc, c2, c3, c4).
+// The picture in the frame. Which picture is shown comes from useFrameMotif():
+// it changes each time a technique is picked. Each picture is an SVG with the
+// same viewBox, recoloured with the four colour roles (bc, c2, c3, c4).
+// The wreath is a large drawing, so it loads in its own chunk.
 defineProps({
   colorCodes: {
     type: Object,
@@ -26,6 +31,13 @@ defineProps({
   }
 })
 
+const MOTIF_COMPONENTS = {
+  original: PictureMotif,
+  wreath: defineAsyncComponent(() => import('~/components/PictureWreath.vue'))
+}
+
+const { motif } = useFrameMotif()
+const motifComponent = computed(() => MOTIF_COMPONENTS[motif.value])
 const frameImage = '/picture-frame.jpeg'
 </script>
 

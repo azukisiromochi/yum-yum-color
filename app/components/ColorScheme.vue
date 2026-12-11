@@ -82,7 +82,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import Dyad from '~/components/Dyad.vue'
 import Triad from '~/components/Triad.vue'
 import SplitComplementary from '~/components/SplitComplementary.vue'
@@ -98,6 +98,10 @@ const TECHNIQUES = [
 ]
 
 const colorScheme = ref('dyad')
+
+// The picture frame shows the next picture each time a technique is picked.
+const { next: nextFrameMotif } = useFrameMotif()
+watch(colorScheme, () => nextFrameMotif())
 </script>
 
 <style scoped>
