@@ -59,7 +59,7 @@
         </div>
         <div class="column">
           <div class="content has-text-centered">
-            <p>©yum-yum COLOR</p>
+            <p>©yum-yum COLOR<br>Images: LittleDream</p>
           </div>
         </div>
       </div>

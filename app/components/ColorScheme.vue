@@ -34,8 +34,9 @@
         <label for="cs--tetrad">Tetrad</label>
       </div>
     </div>
-    <!-- All five sit in the same grid cell, so the tallest one sets the height
-         and the page doesn't jump when the technique changes. -->
+    <!-- All five sit in the same grid area and share its rows, so the tallest
+         description, colour codes and previews set the heights and the page
+         doesn't jump when the technique changes. -->
     <div class="techniques">
       <component
         :is="t.component"
@@ -103,9 +104,16 @@ const colorScheme = ref('dyad')
 <style scoped>
 .techniques {
   display: grid;
+  grid-template-rows: auto auto auto;
 
+  /* Each technique spans the same three rows (description, colour codes,
+     previews) through a subgrid, so every row is as tall as the tallest of
+     the five and nothing below moves when the technique changes. */
   & > * {
-    grid-area: 1 / 1;
+    display: grid;
+    grid-row: 1 / span 3;
+    grid-column: 1;
+    grid-template-rows: subgrid;
     visibility: hidden;
   }
 
@@ -156,10 +164,22 @@ const colorScheme = ref('dyad')
   }
 }
 
-/* Phones and tablets (up to 1023px): the previews stack in one column. */
+/* Phones and tablets (up to 1023px): the previews stack in one column. The
+   description is hidden here and the colour codes stack, so only the chosen
+   technique takes space; reserving room for four codes would leave a gap. */
 @media screen and (max-width: 1023px) {
-  .techniques :deep(.previews) {
-    grid-template-columns: minmax(0, 1fr);
+  .techniques {
+    & > * {
+      display: none;
+    }
+
+    & > .is-active {
+      display: grid;
+    }
+
+    & :deep(.previews) {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 }
 

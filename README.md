@@ -10,7 +10,7 @@
 
 - **Hue and tone:** pick a hue on the 12-hue circle and one of the 12 PCCS tones.
 - **Five colour schemes:** Dyad (complementary), Triad, Split-complementary, Analogous and Tetrad, built from the colour you picked.
-- **Three previews:** see each scheme on a small app screen, a type specimen and a picture frame.
+- **Three previews:** see each scheme on a small app screen, a type specimen and a picture frame. The frame shows one of three pictures, picked when the page opens.
 - **Copy:** click a colour to copy its HEX code to the clipboard.
 
 It also works as a PWA, so it can be installed on a phone or a computer.
@@ -65,6 +65,10 @@ Fonts differ between operating systems, so the baseline is made and compared on 
 ## Background
 
 yum-yum COLOR was made while the author was studying for 色彩検定, a Japanese colour certification. The story behind it is in [the author's Qiita article](https://qiita.com/azukisiromochi/items/4d07e1b247baed01f11b) (Japanese).
+
+## Credits
+
+The flower wreath and the Art Deco lady in the picture frame are traced from public-domain images provided by LittleDream.
 
 ## License
 

@@ -12,6 +12,16 @@ const TECHNIQUES = [
   ['tetrad', 'Tetrad']
 ]
 
+// Make the window tall enough to show the whole page, so no element capture
+// has to scroll: on the phone layout a capture after scrolling was sometimes
+// taken a pixel or a few off. Then let the page settle.
+async function showWholePage(page) {
+  const { width } = page.viewportSize()
+  await page.setViewportSize({ width, height: 3200 })
+  await page.evaluate(() => new Promise(resolve =>
+    requestAnimationFrame(() => requestAnimationFrame(resolve))))
+}
+
 test.beforeEach(async ({ page, baseURL }) => {
   await openApp(page, baseURL)
 })
@@ -39,6 +49,7 @@ test.describe('techniques', () => {
   TECHNIQUES.forEach(([value, label], i) => {
     test(label, async ({ page }) => {
       await selectTechnique(page, value)
+      await showWholePage(page)
       await expect(page.locator('#color-scheme-container')).toHaveScreenshot(
         `${String(8 + i).padStart(2, '0')}-technique-${value}.png`
       )
@@ -48,6 +59,7 @@ test.describe('techniques', () => {
 
 test('previews', async ({ page }) => {
   const dyad = page.locator('.is-dyad')
+  await showWholePage(page)
   await expect(dyad.locator('.screen')).toHaveScreenshot('13-preview-screen.png')
   await expect(dyad.locator('.typography')).toHaveScreenshot('14-preview-typography.png')
   await expect(dyad.locator('.picture-container')).toHaveScreenshot('15-preview-picture.png')
