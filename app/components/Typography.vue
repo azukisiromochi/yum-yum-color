@@ -56,10 +56,12 @@ const colorVars = computed(() => ({
 <style scoped>
 .typography {
   /* Type sizes follow the box width (cqi), so the specimen fits any column.
-     The box has the picture frame's proportions (399 x 317). */
+     Side by side it is as tall as the card; stacked it takes the picture
+     frame's proportions (399 x 317). */
   container-type: inline-size;
   position: relative;
   width: 100%;
+  height: 100%;
   aspect-ratio: 399 / 317;
   overflow: hidden;
   box-shadow: var(--shadow);
