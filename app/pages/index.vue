@@ -55,6 +55,14 @@
               target="_blank"
               rel="noopener"
               href="https://twitter.com/azukisiromochi">@azukisiromochi</a></p>
+            <p><a
+              target="_blank"
+              rel="noopener"
+              href="https://www.buymeacoffee.com/azukisiromochi"><img
+                src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"
+                alt="Buy Me A Coffee"
+                height="50"
+                width="178"></a></p>
           </div>
         </div>
         <div class="column">

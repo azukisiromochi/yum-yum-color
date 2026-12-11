@@ -70,6 +70,12 @@ yum-yum COLOR は、作者が色彩検定の勉強をしていたときに作っ
 
 額縁の中の花輪とアールデコの女性は、LittleDream が提供するパブリックドメインの画像をなぞって作りました。
 
+## 応援
+
+このツールが役に立ったら、コーヒーを 1 杯おごってもらえるとうれしいです。☕
+
+<a href="https://www.buymeacoffee.com/azukisiromochi"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="50" width="178"></a>
+
 ## ライセンス
 
 yum-yum COLOR は [MIT](LICENSE) ライセンスで公開しています。
