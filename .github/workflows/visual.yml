@@ -1,0 +1,118 @@
+name: Visual baseline
+
+# compare: screenshot a site and compare it with visual/baseline/.
+# update:  screenshot a site and commit the images to visual/baseline/ on the
+#          current branch (never the default branch).
+#
+# Pull requests compare. If the branch has no baseline yet, the pull request
+# run makes the first one instead (update) and commits it to the branch.
+# Once this workflow is on the default branch, it can also be run by hand on
+# any branch, with either mode and any URL (for example a Netlify deploy preview).
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'compare = check against the baseline, update = (re)write the baseline on this branch'
+        type: choice
+        options: [compare, update]
+        default: compare
+      base_url:
+        description: 'Site to screenshot'
+        type: string
+        default: 'https://yumyumcolor.com'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      # Only used to push a new baseline (update mode).
+      contents: write
+    env:
+      CI: 'true'
+      VISUAL_BASE_URL: ${{ inputs.base_url || 'https://yumyumcolor.com' }}
+      BRANCH: ${{ github.head_ref || github.ref_name }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+    defaults:
+      run:
+        working-directory: visual
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # A same-repo pull request checks out the branch itself (not the merge
+          # commit), so a new baseline can be pushed to it.
+          ref: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.head_ref || '' }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: visual/package-lock.json
+
+      - run: npm ci
+
+      - name: Check the test list loads
+        run: npm run list
+
+      - name: Choose mode
+        id: mode
+        env:
+          INPUT_MODE: ${{ inputs.mode }}
+        run: |
+          if [ -n "$INPUT_MODE" ]; then
+            mode="$INPUT_MODE"
+          elif ls baseline/*/*.png >/dev/null 2>&1; then
+            mode=compare
+          else
+            echo "::notice::No baseline on this branch yet, so this run captures the first one."
+            mode=update
+          fi
+          if [ "$mode" = update ] && [ "$BRANCH" = "$DEFAULT_BRANCH" ]; then
+            echo "::error::Write the baseline on a work branch, then merge it through a pull request."
+            exit 1
+          fi
+          echo "Mode: $mode, site: $VISUAL_BASE_URL"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+
+      - run: npx playwright install --with-deps chromium
+
+      - name: Compare with the baseline
+        if: steps.mode.outputs.mode == 'compare'
+        run: npm run compare
+
+      - name: Capture a new baseline
+        if: steps.mode.outputs.mode == 'update'
+        run: npm run capture
+
+      - name: Commit the baseline
+        if: steps.mode.outputs.mode == 'update'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add baseline
+          if git diff --cached --quiet; then
+            echo "Baseline unchanged."
+          else
+            git commit -m "Update visual baseline from ${VISUAL_BASE_URL}"
+            git push origin "HEAD:${BRANCH}"
+          fi
+
+      - name: Upload screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-${{ steps.mode.outputs.mode || 'run' }}
+          path: |
+            visual/baseline/
+            visual/playwright-report/
+            visual/test-results/
+          retention-days: 14
+          if-no-files-found: ignore

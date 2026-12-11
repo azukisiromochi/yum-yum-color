@@ -1,0 +1,54 @@
+import { test, expect } from '@playwright/test'
+import { openApp, selectHue, selectTone, selectTechnique } from './helpers.js'
+
+// The main states of yum-yum COLOR. Each test starts from a fresh page load.
+// Images live in baseline/<desktop|mobile>/<name>.png.
+
+const TECHNIQUES = [
+  ['dyad', 'Dyad'],
+  ['triad', 'Triad'],
+  ['split-comp', 'Split-complementary'],
+  ['analogous', 'Analogous'],
+  ['tetrad', 'Tetrad']
+]
+
+test.beforeEach(async ({ page }) => {
+  await openApp(page)
+})
+
+test('initial screen', async ({ page }) => {
+  await expect(page).toHaveScreenshot('01-initial-viewport.png')
+  await expect(page).toHaveScreenshot('02-initial-full.png', { fullPage: true })
+})
+
+test('hue circle', async ({ page }) => {
+  await expect(page.locator('#hue-circle-container')).toHaveScreenshot('03-hue-circle.png')
+  // Picking a hue recolours the tone buttons and every technique below.
+  await selectHue(page, 'B')
+  await expect(page.locator('#hue-circle-container')).toHaveScreenshot('04-hue-circle-B.png')
+  await expect(page).toHaveScreenshot('05-hue-B-full.png', { fullPage: true })
+})
+
+test('tone selection', async ({ page }) => {
+  await selectTone(page, 'lt')
+  await expect(page.locator('#tone-container')).toHaveScreenshot('06-tone-lt.png')
+  await expect(page).toHaveScreenshot('07-tone-lt-full.png', { fullPage: true })
+})
+
+test.describe('techniques', () => {
+  TECHNIQUES.forEach(([value, label], i) => {
+    test(label, async ({ page }) => {
+      await selectTechnique(page, value)
+      await expect(page.locator('#color-scheme-container')).toHaveScreenshot(
+        `${String(8 + i).padStart(2, '0')}-technique-${value}.png`
+      )
+    })
+  })
+})
+
+test('previews', async ({ page }) => {
+  const dyad = page.locator('.is-dyad')
+  await expect(dyad.locator('.card')).toHaveScreenshot('13-preview-card.png')
+  await expect(dyad.locator('.animation-container')).toHaveScreenshot('14-preview-animation.png')
+  await expect(dyad.locator('.picture-container')).toHaveScreenshot('15-preview-picture.png')
+})
