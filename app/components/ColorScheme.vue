@@ -136,39 +136,21 @@ watch(colorScheme, () => nextFrameMotif())
     margin-bottom: 30px;
   }
 
-  /* Card, typography and picture frame: three boxes of the same size, side by
-     side on wide screens and stacked on phones and tablets. */
+  /* App screen, typography and picture frame: three boxes of the same width,
+     side by side on wide screens and stacked on phones and tablets. Each
+     keeps its own height. */
   & :deep(.previews) {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-auto-rows: 1fr;
     gap: 1.5rem;
+    align-items: start;
     justify-items: center;
     margin-top: 0.75rem;
   }
 
   & :deep(.preview) {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     width: 100%;
     max-width: 360px;
-  }
-
-  & :deep(.preview .card) {
-    width: 100%;
-    height: 100%;
-  }
-
-  /* Bulma's narrow-screen overflow on .media-content showed a scrollbar
-     beside the name. Nothing there needs to scroll. */
-  & :deep(.preview .card .media-content) {
-    overflow: visible;
-  }
-
-
-  & :deep(.card .card-header .delete) {
-    margin: 5px;
   }
 
   & :deep(.hero .title),
@@ -182,9 +164,6 @@ watch(colorScheme, () => nextFrameMotif())
 @media screen and (max-width: 1023px) {
   .techniques :deep(.previews) {
     grid-template-columns: minmax(0, 1fr);
-    /* Stacked, each box keeps its own height (same width), so the frame
-       has no empty wall above and below it. */
-    grid-auto-rows: auto;
   }
 }
 

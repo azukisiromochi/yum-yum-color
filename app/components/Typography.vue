@@ -3,27 +3,28 @@
     :class="colorClasses.bc"
     :style="colorVars"
     class="typography">
-    <div class="typo-words">
-      <span class="typo-thin">sweet</span>
-      <span class="typo-small is-top">yum-yum</span>
-      <span class="typo-bold">color</span>
-      <span class="typo-small is-bottom">palette</span>
-    </div>
+    <p class="typo-copy">
+      <span class="typo-what">What</span>
+      <span class="typo-color">color</span>
+      <span class="typo-represents">represents</span>
+      <span class="typo-you"><span>you</span></span>
+      <span class="typo-today">today?</span>
+    </p>
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue'
 
-// A type specimen in the scheme's colours: the base colour fills the box, and
-// the other colours are big overlapping words in one family at very different
-// weights and sizes. It shows how the colours read as letters, not as a UI.
+// A type specimen in the scheme's colours. The frame's question, "What color
+// represents you today?", is set one word to a line, each word in its own
+// weight, size and colour on the base colour, and one word on a colour block.
 //
 // Colour roles (as in the picture preview):
-//   bc  background
-//   c2  the big bold word
-//   c3  the big thin word
-//   c4  the two small words
+//   bc  background, and the text on the colour block
+//   c2  "color" and "today?"
+//   c3  "represents"
+//   c4  "What", and the block behind "you"
 const props = defineProps({
   colorCodes: {
     type: Object,
@@ -47,6 +48,7 @@ useHead({
 })
 
 const colorVars = computed(() => ({
+  '--typo-bc': props.colorCodes.bc,
   '--typo-c2': props.colorCodes.c2,
   '--typo-c3': props.colorCodes.c3,
   '--typo-c4': props.colorCodes.c4
@@ -55,18 +57,12 @@ const colorVars = computed(() => ({
 
 <style scoped>
 .typography {
-  /* Type sizes follow the box width (cqi), so the specimen fits any column.
-     Side by side it is as tall as the card; stacked it takes the picture
-     frame's proportions (399 x 317). */
+  /* Type sizes follow the box width (cqi), so the specimen fits any column. */
   container-type: inline-size;
-  position: relative;
   width: 100%;
-  height: 100%;
-  aspect-ratio: 399 / 317;
   overflow: hidden;
   box-shadow: var(--shadow);
   font-family: 'Poppins', sans-serif;
-  line-height: 1;
   text-align: left;
 
   /* Colours fade into each other when the hue or tone changes. */
@@ -78,90 +74,106 @@ const colorVars = computed(() => ({
   }
 }
 
-/* The words sit as one group in the middle of the box and overlap; the big
-   ones run off the edges. */
-.typo-words {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  transform: translateY(-50%);
+/* One word to a line, stepping between left and right. */
+.typo-copy {
+  display: flex;
+  flex-direction: column;
+  padding: 8cqi 8cqi 9cqi;
+  line-height: 1;
+
+  & > span {
+    display: block;
+  }
 }
 
-.typo-thin {
-  display: block;
-  margin-left: -2cqi;
-  color: var(--typo-c3);
-  font-size: 33cqi;
-  font-weight: 200;
-  letter-spacing: -0.02em;
-  line-height: 0.9;
+.typo-what {
+  color: var(--typo-c4);
+  font-size: 6cqi;
+  font-weight: 800;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
 }
 
-.typo-bold {
-  position: relative;
-  display: block;
-  margin-top: -11cqi;
-  margin-left: 9cqi;
+.typo-color {
+  margin-top: 1cqi;
   color: var(--typo-c2);
-  font-size: 34cqi;
+  font-size: 27cqi;
   font-weight: 800;
   letter-spacing: -0.03em;
-  line-height: 0.85;
+  line-height: 0.95;
 }
 
-.typo-small {
-  position: absolute;
-  z-index: 1;
-  color: var(--typo-c4);
+.typo-represents {
+  align-self: flex-end;
+  color: var(--typo-c3);
+  font-size: 12cqi;
   font-weight: 200;
-  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
 
-  &.is-top {
-    top: 4cqi;
-    right: 3cqi;
-    font-size: 8cqi;
-  }
+.typo-you {
+  align-self: flex-start;
+  margin-top: 3cqi;
 
-  &.is-bottom {
-    right: 2cqi;
-    bottom: -6cqi;
-    font-size: 13cqi;
+  & > span {
+    display: inline-block;
+    padding: 1cqi 4cqi 0;
+    background-color: var(--typo-c4);
+    color: var(--typo-bc);
+    font-size: 17cqi;
+    font-weight: 800;
+    transform: rotate(-3deg);
   }
 }
 
-/* When this technique is picked, the words settle into place one by one. */
+.typo-today {
+  align-self: flex-end;
+  margin-top: -3cqi;
+  color: var(--typo-c2);
+  font-family: 'Rock Salt', cursive;
+  font-size: 9cqi;
+}
+
+/* When this technique is picked, the words come in one after another, from
+   the side they lean to. */
 .is-active {
-  & .typo-thin {
-    animation: typo-in-left 0.7s ease both;
+  & .typo-copy > span {
+    animation: typo-from-left 0.5s ease both;
   }
 
-  & .typo-bold {
-    animation: typo-track 0.7s 0.1s ease both;
+  & .typo-represents,
+  & .typo-today {
+    animation-name: typo-from-right;
   }
 
-  & .typo-small {
-    animation: typo-fade 0.5s 0.4s ease both;
+  & .typo-color {
+    animation-delay: 0.08s;
+  }
+
+  & .typo-represents {
+    animation-delay: 0.16s;
+  }
+
+  & .typo-you {
+    animation-delay: 0.24s;
+  }
+
+  & .typo-today {
+    animation-delay: 0.32s;
   }
 }
 
-@keyframes typo-in-left {
+@keyframes typo-from-left {
   from {
     opacity: 0;
-    transform: translateX(-8%);
+    transform: translateX(-10%);
   }
 }
 
-@keyframes typo-track {
+@keyframes typo-from-right {
   from {
     opacity: 0;
-    letter-spacing: 0.12em;
-  }
-}
-
-@keyframes typo-fade {
-  from {
-    opacity: 0;
+    transform: translateX(10%);
   }
 }
 
