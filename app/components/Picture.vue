@@ -4,22 +4,16 @@
       :src="frameImage"
       alt="picture frame"></div>
     <div class="picture">
-      <component
-        :is="motifComponent"
-        :color-codes="colorCodes"/>
+      <PictureMotif :color-codes="colorCodes"/>
     </div>
   </div>
 </template>
 
 <script setup>
-import { computed } from 'vue'
-import MotifOriginal from '~/components/motifs/MotifOriginal.vue'
-import MotifDishes from '~/components/motifs/MotifDishes.vue'
-import MotifSweets from '~/components/motifs/MotifSweets.vue'
+import PictureMotif from '~/components/PictureMotif.vue'
 
-// The picture in the frame. Which motif is shown comes from useFrameMotif():
-// it changes each time a technique is picked. Every motif is an SVG with the
-// same viewBox and the same four colour roles (bc, c2, c3, c4).
+// The picture in the frame: an SVG recoloured with the four colour roles
+// (bc, c2, c3, c4).
 defineProps({
   colorCodes: {
     type: Object,
@@ -32,14 +26,6 @@ defineProps({
   }
 })
 
-const MOTIF_COMPONENTS = {
-  original: MotifOriginal,
-  dishes: MotifDishes,
-  sweets: MotifSweets
-}
-
-const { motif } = useFrameMotif()
-const motifComponent = computed(() => MOTIF_COMPONENTS[motif.value])
 const frameImage = '/picture-frame.jpeg'
 </script>
 
