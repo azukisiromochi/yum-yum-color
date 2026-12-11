@@ -105,6 +105,9 @@ const colorVars = computed(() => ({
 }
 
 .typo-represents {
+  /* In front of the "you" block, so it stays readable where they overlap. */
+  position: relative;
+  z-index: 1;
   align-self: flex-end;
   color: var(--typo-c3);
   font-size: 12cqi;
@@ -130,6 +133,7 @@ const colorVars = computed(() => ({
 
 .typo-today {
   position: relative;
+  z-index: 1;
   align-self: flex-end;
   margin-top: -7cqi;
   margin-right: 4cqi;
