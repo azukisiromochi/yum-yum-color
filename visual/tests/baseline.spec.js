@@ -48,7 +48,7 @@ test.describe('techniques', () => {
 
 test('previews', async ({ page }) => {
   const dyad = page.locator('.is-dyad')
-  await expect(dyad.locator('.card')).toHaveScreenshot('13-preview-card.png')
-  await expect(dyad.locator('.animation-container')).toHaveScreenshot('14-preview-animation.png')
+  await expect(dyad.locator('.screen')).toHaveScreenshot('13-preview-screen.png')
+  await expect(dyad.locator('.typography')).toHaveScreenshot('14-preview-typography.png')
   await expect(dyad.locator('.picture-container')).toHaveScreenshot('15-preview-picture.png')
 })

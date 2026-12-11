@@ -1,11 +1,12 @@
 # Visual baseline
 
-Screenshots of yum-yum COLOR's main states, used to check that the renewal
-(Nuxt upgrade, Sass removal and so on) keeps the site looking the same.
+Screenshots of yum-yum COLOR's main states, used to check that changes keep
+the site looking the same.
 
 This folder is its own small npm package, separate from the app, so the checks
-run no matter what state the app is in. The baseline was captured from the
-Nuxt 2 site; the Nuxt 4 app is compared against it.
+run no matter what state the app is in. The first baseline was captured from
+the Nuxt 2 site and used through the migration to Nuxt 4. It was captured again
+after the redesign of the previews (app screen, typography, picture frame).
 
 ## What is captured
 
@@ -18,14 +19,13 @@ the app's mobile layout from its CSS media queries is used). For each:
 | `03-hue-circle`, `04-hue-circle-B`, `05-hue-B-full` | Hue circle, then after picking hue B |
 | `06-tone-lt`, `07-tone-lt-full` | Tone buttons and the whole page after picking tone lt |
 | `08`–`12-technique-*` | Dyad, Triad, Split-complementary, Analogous, Tetrad |
-| `13-preview-card`, `14-preview-animation`, `15-preview-picture` | The three previews (Dyad) |
+| `13-preview-screen`, `14-preview-typography`, `15-preview-picture` | The three previews (Dyad): app screen, type specimen, picture frame |
 
 Images are in `baseline/<desktop|mobile>/`.
 
 ## How the screenshots are kept stable
 
-- One-shot animations (fork rotation, butterfly) are allowed to finish, and the
-  looping preview animation is stopped at its first frame.
+- One-shot animations (fork rotation, butterfly) are allowed to finish.
 - The app (Nuxt 4) does this itself through `window.__visualFreeze()`
   (`app/plugins/visual-freeze.client.js`). It is only defined when the browser
   is driven by automation (`navigator.webdriver`).
