@@ -113,23 +113,25 @@ onBeforeUnmount(() => {
 })
 </script>
 
-<style lang="scss" scoped>
+<style scoped>
 .animation-container {
   position: relative;
   width: 300px;
   height: 300px;
   margin: auto;
 
-  div {
+  & div {
     position: absolute;
   }
 }
+
 .ball {
   width: 48px;
   height: 48px;
   margin: 1px;
   border-radius: 24px;
 }
+
 .bar {
   left: 248px;
   top: 50px;
@@ -137,6 +139,7 @@ onBeforeUnmount(() => {
   height: 248px;
   margin: 1px;
 }
+
 .bar-presser {
   left: 248px;
   top: 50px;
@@ -144,6 +147,7 @@ onBeforeUnmount(() => {
   height: 0px;
   margin: 1px;
 }
+
 .slider {
   width: 0;
   height: 0;

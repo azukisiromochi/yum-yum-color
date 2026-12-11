@@ -138,14 +138,14 @@ function calRotate(src) {
 }
 </script>
 
-<style lang="scss">
+<style>
 #hue-circle-container {
   position: relative;
   width: 420px;
   height: 420px;
   margin: auto;
 
-  #fork {
+  & #fork {
     position: absolute;
     pointer-events: none;
     top: 0;
@@ -154,7 +154,8 @@ function calRotate(src) {
     height: 420px;
     margin: auto;
   }
-  #cover {
+
+  & #cover {
     position: absolute;
     top: 0;
     left: 0;
@@ -168,12 +169,8 @@ function calRotate(src) {
     height: 325px;
     margin: auto;
 
-    #fork {
-      width: 325px;
-      height: 325px;
-      margin: auto;
-    }
-    #cover {
+    & #fork,
+    & #cover {
       width: 325px;
       height: 325px;
       margin: auto;

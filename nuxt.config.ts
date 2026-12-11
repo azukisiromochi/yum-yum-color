@@ -44,20 +44,9 @@ export default defineNuxtConfig({
     }
   },
 
-  css: ['~/assets/main.scss', '~/assets/toast.css'],
-
-  vite: {
-    css: {
-      preprocessorOptions: {
-        scss: {
-          // Bulma 0.8 (kept until #53) uses Sass features that Dart Sass now
-          // warns about. They still compile the same way; hide the noise.
-          quietDeps: true,
-          silenceDeprecations: ['import', 'global-builtin', 'slash-div', 'color-functions', 'if-function']
-        }
-      }
-    }
-  },
+  // Plain CSS, no preprocessor or UI framework. The colour classes are
+  // generated from shared/pccs.js (modules/pccs-colors.js adds them here).
+  css: ['~/assets/main.css', '~/assets/toast.css'],
 
   // PWA: same manifest as before. The service worker keeps the old file name
   // (/sw.js), so browsers that installed the Nuxt 2 worker update to this one.

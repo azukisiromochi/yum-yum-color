@@ -1,0 +1,618 @@
+/*
+  Site-wide styles for yum-yum COLOR, in plain CSS.
+
+  Until #53 the site used the Bulma CSS framework (0.8.1). The layout and
+  component rules below are the parts of Bulma that the site actually used,
+  rewritten by hand with the same values, so the look stays the same until the
+  redesign. Bulma is MIT licensed, (c) Jeremy Thomas.
+
+  The colour classes (.t-is-<tone>, .c-is-<hue>) are generated from
+  shared/pccs.js by modules/pccs-colors.js.
+
+  Breakpoints (same as before):
+    mobile  up to 768px
+    tablet  769px and up
+    touch   up to 1023px (phones and tablets)
+    desktop 1024px and up
+*/
+
+:root {
+  --white: hsl(0, 0%, 100%);
+  --white-ter: hsl(0, 0%, 96%);
+  --white-bis: hsl(0, 0%, 98%);
+  --grey-darker: hsl(0, 0%, 21%);
+  --grey-dark: hsl(0, 0%, 29%);
+  --grey: hsl(0, 0%, 48%);
+  --grey-light: hsl(0, 0%, 71%);
+  --link: hsl(217, 71%, 53%);
+  --shadow: 0 0.5em 1em -0.125em rgba(10, 10, 10, 0.1), 0 0 0 1px rgba(10, 10, 10, 0.02);
+}
+
+/* ---------- Base ---------- */
+
+html,
+body,
+p,
+figure,
+h1,
+h2 {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2 {
+  font-size: 100%;
+  font-weight: normal;
+}
+
+input {
+  margin: 0;
+}
+
+html {
+  box-sizing: border-box;
+  background-color: var(--white);
+  font-size: 16px;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  min-width: 300px;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  text-rendering: optimizeLegibility;
+  text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body,
+input {
+  font-family: serif;
+}
+
+body {
+  color: var(--grey-dark);
+  font-size: 1em;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--link);
+  cursor: pointer;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--grey-darker);
+  }
+}
+
+img {
+  height: auto;
+  max-width: 100%;
+}
+
+input[type='radio'] {
+  vertical-align: baseline;
+}
+
+span {
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+/* ---------- Layout ---------- */
+
+.container {
+  flex-grow: 1;
+  margin: 0 auto;
+  position: relative;
+  width: auto;
+}
+
+@media screen and (min-width: 1024px) {
+  .container {
+    max-width: 960px;
+  }
+}
+
+@media screen and (min-width: 1216px) {
+  .container {
+    max-width: 1152px;
+  }
+}
+
+@media screen and (min-width: 1408px) {
+  .container {
+    max-width: 1344px;
+  }
+}
+
+.section {
+  padding: 3rem 1.5rem;
+}
+
+.footer {
+  background-color: var(--white-bis);
+  padding: 3rem 1.5rem 6rem;
+}
+
+/* Columns: side by side from tablet width, stacked below. */
+.columns {
+  margin-left: -0.75rem;
+  margin-right: -0.75rem;
+  margin-top: -0.75rem;
+
+  &:last-child {
+    margin-bottom: -0.75rem;
+  }
+
+  &:not(:last-child) {
+    margin-bottom: 0.75rem;
+  }
+}
+
+.column {
+  display: block;
+  flex-basis: 0;
+  flex-grow: 1;
+  flex-shrink: 1;
+  padding: 0.75rem;
+}
+
+@media screen and (min-width: 769px), print {
+  .columns {
+    display: flex;
+  }
+
+  .column.is-6 {
+    flex: none;
+    width: 50%;
+  }
+
+  .column.is-8 {
+    flex: none;
+    width: 66.6666666667%;
+  }
+}
+
+/* Tiles: flexible boxes, side by side (or stacked with .is-vertical) from tablet width. */
+.tile {
+  align-items: stretch;
+  display: block;
+  flex-basis: 0;
+  flex-grow: 1;
+  flex-shrink: 1;
+  min-height: min-content;
+
+  &.is-vertical {
+    flex-direction: column;
+  }
+}
+
+@media screen and (min-width: 769px), print {
+  .tile {
+    display: flex;
+  }
+}
+
+.hero {
+  align-items: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-body {
+  flex-grow: 1;
+  flex-shrink: 0;
+  padding: 3rem 1.5rem;
+}
+
+/* ---------- Navigation bar ---------- */
+
+.navbar {
+  background-color: var(--white);
+  min-height: 3.25rem;
+  position: relative;
+  z-index: 30;
+
+  &.has-shadow {
+    box-shadow: 0 2px 0 0 var(--white-ter);
+  }
+}
+
+.navbar-brand {
+  align-items: stretch;
+  display: flex;
+  flex-shrink: 0;
+  min-height: 3.25rem;
+}
+
+.navbar-item {
+  color: var(--grey-dark);
+  display: block;
+  flex-grow: 0;
+  flex-shrink: 0;
+  line-height: 1.5;
+  padding: 0.5rem 0.75rem;
+  position: relative;
+
+  & .icon:only-child {
+    margin-left: -0.25rem;
+    margin-right: -0.25rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .navbar,
+  .navbar-end {
+    align-items: stretch;
+    display: flex;
+  }
+
+  .navbar.is-spaced {
+    padding: 1rem 2rem;
+
+    & .navbar-end {
+      align-items: center;
+    }
+  }
+
+  .navbar-item {
+    align-items: center;
+    display: flex;
+  }
+
+  .navbar-end {
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+}
+
+/* ---------- Components ---------- */
+
+.box {
+  background-color: var(--white);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  color: var(--grey-dark);
+  padding: 1.25rem;
+
+  &:not(:last-child) {
+    margin-bottom: 1.5rem;
+  }
+}
+
+.title,
+.subtitle {
+  word-break: break-word;
+
+  &:not(:last-child) {
+    margin-bottom: 1.5rem;
+  }
+}
+
+.title {
+  color: var(--grey-darker);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.125;
+
+  &.is-4 {
+    font-size: 1.5rem;
+  }
+
+  &:not(.is-spaced) + .subtitle {
+    margin-top: -1.25rem;
+  }
+}
+
+.subtitle {
+  color: var(--grey-dark);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.25;
+
+  &.is-6 {
+    font-size: 1rem;
+  }
+}
+
+.content {
+  &:not(:last-child) {
+    margin-bottom: 1.5rem;
+  }
+
+  & p:not(:last-child) {
+    margin-bottom: 1em;
+  }
+}
+
+/* The sample card in the previews. */
+.card {
+  background-color: var(--white);
+  box-shadow: var(--shadow);
+  color: var(--grey-dark);
+  max-width: 100%;
+  position: relative;
+
+  & .media:not(:last-child) {
+    margin-bottom: 1.5rem;
+  }
+}
+
+.card-header {
+  align-items: stretch;
+  background-color: transparent;
+  box-shadow: 0 0.125em 0.25em rgba(10, 10, 10, 0.1);
+  display: flex;
+}
+
+.card-header-title {
+  align-items: center;
+  color: var(--grey-darker);
+  display: flex;
+  flex-grow: 1;
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+}
+
+.card-content {
+  background-color: transparent;
+  padding: 1.5rem;
+}
+
+/* An image (here the avatar) beside a block of text. */
+.media {
+  align-items: flex-start;
+  display: flex;
+  text-align: left;
+}
+
+.media-left {
+  flex: 0 0 auto;
+  margin-right: 1rem;
+}
+
+.media-content {
+  flex: 1 1 auto;
+  text-align: left;
+}
+
+@media screen and (max-width: 768px) {
+  .media-content {
+    overflow-x: auto;
+  }
+}
+
+.image {
+  display: block;
+  position: relative;
+
+  & img {
+    display: block;
+    height: auto;
+    width: 100%;
+
+    &.is-rounded {
+      border-radius: 9999px;
+    }
+  }
+
+  &.is-48x48 {
+    height: 48px;
+    width: 48px;
+  }
+}
+
+/* A row of controls (the tags) that wraps onto more lines. */
+.field.is-grouped {
+  display: flex;
+  justify-content: flex-start;
+
+  & > .control {
+    flex-shrink: 0;
+
+    &:not(:last-child) {
+      margin-right: 0.75rem;
+    }
+  }
+
+  &.is-grouped-multiline {
+    flex-wrap: wrap;
+
+    & > .control {
+      margin-bottom: 0.75rem;
+    }
+
+    &:last-child {
+      margin-bottom: -0.75rem;
+    }
+  }
+}
+
+.control {
+  box-sizing: border-box;
+  clear: both;
+  font-size: 1rem;
+  position: relative;
+  text-align: left;
+}
+
+/* Tags. With .has-addons, a tag and its delete button sit together as one. */
+.tags {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+
+  & .tag {
+    margin-bottom: 0.5rem;
+
+    &:not(:last-child) {
+      margin-right: 0.5rem;
+    }
+  }
+
+  &:last-child {
+    margin-bottom: -0.5rem;
+  }
+
+  &.has-addons .tag {
+    margin-right: 0;
+
+    &:not(:first-child) {
+      margin-left: 0;
+      border-bottom-left-radius: 0;
+      border-top-left-radius: 0;
+    }
+
+    &:not(:last-child) {
+      border-bottom-right-radius: 0;
+      border-top-right-radius: 0;
+    }
+  }
+}
+
+.tag {
+  align-items: center;
+  background-color: var(--white-ter);
+  border-radius: 4px;
+  color: var(--grey-dark);
+  display: inline-flex;
+  font-size: 0.75rem;
+  height: 2em;
+  justify-content: center;
+  line-height: 1.5;
+  padding-left: 0.75em;
+  padding-right: 0.75em;
+  white-space: nowrap;
+
+  &.is-delete {
+    margin-left: 1px;
+    padding: 0;
+    position: relative;
+    width: 2em;
+
+    &::before,
+    &::after {
+      background-color: currentColor;
+      content: '';
+      display: block;
+      left: 50%;
+      position: absolute;
+      top: 50%;
+      transform: translateX(-50%) translateY(-50%) rotate(45deg);
+      transform-origin: center center;
+    }
+
+    &::before {
+      height: 1px;
+      width: 50%;
+    }
+
+    &::after {
+      height: 50%;
+      width: 1px;
+    }
+
+    &:hover,
+    &:focus {
+      background-color: hsl(0, 0%, 91%);
+    }
+
+    &:active {
+      background-color: hsl(0, 0%, 86%);
+    }
+  }
+}
+
+/* The round "x" button. */
+.delete {
+  appearance: none;
+  background-color: rgba(10, 10, 10, 0.2);
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  pointer-events: auto;
+  display: inline-block;
+  flex-grow: 0;
+  flex-shrink: 0;
+  font-size: 0;
+  height: 20px;
+  max-height: 20px;
+  max-width: 20px;
+  min-height: 20px;
+  min-width: 20px;
+  outline: none;
+  position: relative;
+  vertical-align: top;
+  width: 20px;
+  user-select: none;
+  -webkit-touch-callout: none;
+
+  &::before,
+  &::after {
+    background-color: var(--white);
+    content: '';
+    display: block;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translateX(-50%) translateY(-50%) rotate(45deg);
+    transform-origin: center center;
+  }
+
+  &::before {
+    height: 2px;
+    width: 50%;
+  }
+
+  &::after {
+    height: 50%;
+    width: 2px;
+  }
+
+  &:hover,
+  &:focus {
+    background-color: rgba(10, 10, 10, 0.3);
+  }
+
+  &:active {
+    background-color: rgba(10, 10, 10, 0.4);
+  }
+
+  &.is-medium {
+    height: 24px;
+    max-height: 24px;
+    max-width: 24px;
+    min-height: 24px;
+    min-width: 24px;
+    width: 24px;
+  }
+}
+
+/* ---------- Helpers ---------- */
+
+.has-text-centered {
+  text-align: center !important;
+}
+
+.has-text-left {
+  text-align: left !important;
+}
+
+@media screen and (max-width: 1023px) {
+  .is-flex-touch {
+    display: flex !important;
+  }
+
+  .is-hidden-touch {
+    display: none !important;
+  }
+}
