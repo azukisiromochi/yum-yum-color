@@ -1,11 +1,12 @@
 import { computed } from 'vue'
 
-// Pictures for the picture-frame preview, in the order they take turns.
-export const FRAME_MOTIFS = ['original', 'wreath']
+// Pictures for the picture-frame preview.
+export const FRAME_MOTIFS = ['original', 'wreath', 'woman']
 
-// Which picture the frame shows. It starts on a random one when the page opens
-// (on the original under automation, so the visual tests stay stable) and
-// moves to the next one each time next() is called.
+// Which picture the frame shows. It is picked at random when the page opens
+// and stays the same while you switch techniques, so the schemes can be
+// compared on the same picture. Under automation it is always the original,
+// so the visual tests stay stable.
 export function useFrameMotif() {
   const index = useState('frame-motif', () =>
     typeof navigator !== 'undefined' && !navigator.webdriver
@@ -13,8 +14,5 @@ export function useFrameMotif() {
       : 0
   )
   const motif = computed(() => FRAME_MOTIFS[index.value % FRAME_MOTIFS.length])
-  const next = () => {
-    index.value = (index.value + 1) % FRAME_MOTIFS.length
-  }
-  return { motif, next }
+  return { motif }
 }

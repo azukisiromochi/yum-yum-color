@@ -34,8 +34,9 @@
         <label for="cs--tetrad">Tetrad</label>
       </div>
     </div>
-    <!-- All five sit in the same grid cell, so the tallest one sets the height
-         and the page doesn't jump when the technique changes. -->
+    <!-- All five sit in the same grid area and share its rows, so the tallest
+         description, colour codes and previews set the heights and the page
+         doesn't jump when the technique changes. -->
     <div class="techniques">
       <component
         :is="t.component"
@@ -82,7 +83,7 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
+import { ref } from 'vue'
 import Dyad from '~/components/Dyad.vue'
 import Triad from '~/components/Triad.vue'
 import SplitComplementary from '~/components/SplitComplementary.vue'
@@ -98,18 +99,21 @@ const TECHNIQUES = [
 ]
 
 const colorScheme = ref('dyad')
-
-// The picture frame shows the next picture each time a technique is picked.
-const { next: nextFrameMotif } = useFrameMotif()
-watch(colorScheme, () => nextFrameMotif())
 </script>
 
 <style scoped>
 .techniques {
   display: grid;
+  grid-template-rows: auto auto auto;
 
+  /* Each technique spans the same three rows (description, colour codes,
+     previews) through a subgrid, so every row is as tall as the tallest of
+     the five and nothing below moves when the technique changes. */
   & > * {
-    grid-area: 1 / 1;
+    display: grid;
+    grid-row: 1 / span 3;
+    grid-column: 1;
+    grid-template-rows: subgrid;
     visibility: hidden;
   }
 

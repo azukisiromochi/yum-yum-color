@@ -16,9 +16,9 @@ import { computed, defineAsyncComponent } from 'vue'
 import PictureMotif from '~/components/PictureMotif.vue'
 
 // The picture in the frame. Which picture is shown comes from useFrameMotif():
-// it changes each time a technique is picked. Each picture is an SVG with the
-// same viewBox, recoloured with the four colour roles (bc, c2, c3, c4).
-// The wreath is a large drawing, so it loads in its own chunk.
+// it is picked when the page opens. Each picture is an SVG with the same
+// viewBox, recoloured with the four colour roles (bc, c2, c3, c4). The traced
+// pictures are large, so each loads in its own chunk.
 defineProps({
   colorCodes: {
     type: Object,
@@ -33,7 +33,8 @@ defineProps({
 
 const MOTIF_COMPONENTS = {
   original: PictureMotif,
-  wreath: defineAsyncComponent(() => import('~/components/PictureWreath.vue'))
+  wreath: defineAsyncComponent(() => import('~/components/PictureWreath.vue')),
+  woman: defineAsyncComponent(() => import('~/components/PictureWoman.vue'))
 }
 
 const { motif } = useFrameMotif()
