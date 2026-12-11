@@ -43,12 +43,12 @@ const props = defineProps({
 
 const bcStyle = computed(() => ({ fill: props.colorCodes.bc }))
 const c2Style = computed(() => ({ fill: props.colorCodes.c2 }))
-// With two colours c3 falls back to c2, and the gold areas would merge with
-// the black areas and hide the lines drawn over them, so they take a lighter
-// tint of c2 instead.
+// With two colours c3 falls back to c2, and the gold areas would take the
+// same colour as the black areas and the lines drawn over them. Then they take
+// bc, so the picture still uses only the scheme's own colours.
 const c3Style = computed(() => {
-  const { c2, c3 } = props.colorCodes
-  return c3 === c2 ? { fill: c2, fillOpacity: 0.45 } : { fill: c3 }
+  const { bc, c2, c3 } = props.colorCodes
+  return { fill: c3 === c2 ? bc : c3 }
 })
 const c4Style = computed(() => ({ fill: props.colorCodes.c4 }))
 </script>

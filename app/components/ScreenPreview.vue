@@ -100,7 +100,6 @@ const colorVars = computed(() => ({
   display: flex;
   gap: 0.6rem;
   font-size: 0.8rem;
-  opacity: 0.85;
 }
 
 .typo-main {
