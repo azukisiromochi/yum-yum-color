@@ -12,8 +12,8 @@ const TECHNIQUES = [
   ['tetrad', 'Tetrad']
 ]
 
-test.beforeEach(async ({ page }) => {
-  await openApp(page)
+test.beforeEach(async ({ page, baseURL }) => {
+  await openApp(page, baseURL)
 })
 
 test('initial screen', async ({ page }) => {

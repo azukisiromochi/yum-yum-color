@@ -3,11 +3,21 @@
 // Order of the 12 hues on the hue circle, as in store/colorTone.js.
 export const HUES = ['Y', 'YG', 'G', 'GB', 'gB', 'B', 'V', 'P', 'RP', 'R', 'rO', 'yO']
 
-// Analytics would only add noise (and a page view) to every run.
-const BLOCKED = /google-analytics\.com|googletagmanager\.com|doubleclick\.net|googlesyndication\.com/
+// Only the site itself and Google Fonts load. Anything else would add noise:
+// analytics (and a page view) on every run, and on Netlify deploy previews the
+// Netlify Drawer toolbar, which floats over the page.
+const ALLOWED_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com']
 
-export async function openApp(page) {
-  await page.route(BLOCKED, route => route.abort())
+export async function openApp(page, baseURL) {
+  const siteHost = new URL(baseURL).host
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url())
+    const allowed =
+      !url.protocol.startsWith('http') ||
+      url.host === siteHost ||
+      ALLOWED_HOSTS.includes(url.host)
+    return allowed ? route.continue() : route.abort()
+  })
   await page.goto('/', { waitUntil: 'networkidle' })
   await page.locator('#hue-circle').waitFor({ state: 'visible' })
   await page.evaluate(() => document.fonts.ready)
