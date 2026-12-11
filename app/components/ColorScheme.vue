@@ -164,10 +164,22 @@ const colorScheme = ref('dyad')
   }
 }
 
-/* Phones and tablets (up to 1023px): the previews stack in one column. */
+/* Phones and tablets (up to 1023px): the previews stack in one column. The
+   description is hidden here and the colour codes stack, so only the chosen
+   technique takes space; reserving room for four codes would leave a gap. */
 @media screen and (max-width: 1023px) {
-  .techniques :deep(.previews) {
-    grid-template-columns: minmax(0, 1fr);
+  .techniques {
+    & > * {
+      display: none;
+    }
+
+    & > .is-active {
+      display: grid;
+    }
+
+    & :deep(.previews) {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 }
 
